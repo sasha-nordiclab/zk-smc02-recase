@@ -49,7 +49,8 @@ driver board:
 | DC+ | VS (motor supply, 24 V) |
 | DC- | GND and EN (EN is active low, so the driver is always on) |
 
-The driver is a BIGTREETECH TMC2209 V1.3 on an ElectroCookie 1/4-size protoboard. It has three JST XH connectors:
+The driver is a BIGTREETECH TMC2209 V1.3 on an ElectroCookie 1/4-size protoboard (board model from our
+[electrocookie-protoboard-cad](https://github.com/sasha-nordiclab/electrocookie-protoboard-cad) project). It has three JST XH connectors:
 4-pin motor, 2-pin 24 V and 6-pin to the controller. All wires run on the solder side. The settings used: 24 V
 supply, 1/8 microstep (MS1 and MS2 open), UART not used, and on the ZK-SMC02 menu F-09 = 160.
 
@@ -233,9 +234,12 @@ Besides the printed parts, the FreeCAD file contains these models as reference g
 | --- | --- | --- |
 | Tactile switch 6 x 6 x 9.5 SMT | OLIMEX, `KiCAD_Footprints/OLIMEX_3Dmodels` | Apache-2.0 |
 | JST XH S2B/S4B/S6B-XH-A horizontal (rear side walls cut off) | KiCad 3D library, `Connector_JST.3dshapes` | CC-BY-SA 4.0 with the KiCad library exception |
-| ElectroCookie Mini protoboard | `electrocookie-protoboard-cad` | CC0 1.0 |
 
-Everything else is drawn for this project:
+Everything else is our own work:
+
+- The ElectroCookie Mini protoboard comes from our
+  [electrocookie-protoboard-cad](https://github.com/sasha-nordiclab/electrocookie-protoboard-cad) project (STEP, STL and parametric FreeCAD source of five ElectroCookie boards,
+  CC0).
 
 - The controller board, encoder, LEDs, LCD and jumper wires are simple stand-ins.
 - The knob, the button caps and the overlay (without its lettering) are copies of the reused stock parts, redrawn
