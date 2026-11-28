@@ -18,6 +18,9 @@ See [Open points](#open-points).
 | Frame: carries both boards | `Frame` | 1 | rear face on the bed |
 | Clamp strip: holds the housing in a panel cut-out | `ClampStrip` | 2 | flat, wall face on the bed |
 | Overlay plate, if the stock one is missing (0.56 mm sheet) | `Overlay` | 1 | flat |
+| Knob for the EC11 encoder (D shaft 6 mm, flat 4.5) | `Knob` | 1 | bottom face on the bed |
+| Button cap CW / CCW (domed) | `Button_CW` | 2 | flange on the bed |
+| Button cap RUN-STOP (flatter dome) | `Button_RunStop` | 1 | flange on the bed |
 
 Ready-made files are in `export/`. `export/step/` holds one STEP per part, in model coordinates, so the parts fit
 together as assembled. `export/stl/` holds one STL per part, already turned to its print orientation and standing
@@ -43,7 +46,8 @@ on Z 0.
 
 ## Assembly
 
-1. Put the overlay plate in from inside, tilted, with its edges past the ramps under the two board tabs. Lay it
+1. Put the three button caps into the overlay holes from inside, flange first towards you, then put the overlay
+   plate in from inside, tilted, with its edges past the ramps under the two board tabs. Lay it
    flat about 1.3 mm left of its place, then slide it right against the stops along the top and right walls. The
    bottom-right tab then holds it from behind.
 2. Put the controller board face down into the enclosure. Its two free holes sit on the tab pilots.
@@ -60,6 +64,10 @@ leave through the open bottom wall.
 ## Open points
 
 - Measure the overlay plate, the panel thickness (2 mm assumed) and the component heights.
+- The button caps assume 9.5 mm tall tactile switches: each cap rests on the plunger, with its flange behind the
+  overlay, and stands 1.2 mm proud of the front. Change `tact_h` for other switches.
+- The knob assumes an EC11 encoder with a 20 mm D shaft (6 mm, flat 4.5 mm over 7 mm). Change `enc_flat`,
+  `enc_flat_l` or the bore for a knurled shaft.
 - Print test coupons for the 1.7 mm and 2.5 mm pilots and the M2 nut pocket.
 
 ## Third-party models
@@ -72,7 +80,8 @@ Besides the printed parts, the FreeCAD file contains these models as reference g
 | JST XH S2B/S4B/S6B-XH-A horizontal (rear side walls cut off) | KiCad 3D library, `Connector_JST.3dshapes` | CC-BY-SA 4.0 with the KiCad library exception |
 | ElectroCookie Mini protoboard | `electrocookie-protoboard-cad` | see that project |
 
-The controller board, encoder, LEDs, LCD and jumper wires are simple stand-ins drawn for this project. `TMC2209_Module_Envelope` is a plain box in place of the BIGTREETECH TMC2209 stepstick,
+The controller board, encoder, LEDs, LCD and jumper wires are simple stand-ins drawn for this project. The knob
+and the button caps are redrawn from the outer shape of the stock parts. `TMC2209_Module_Envelope` is a plain box in place of the BIGTREETECH TMC2209 stepstick,
 whose source model cannot be redistributed. The Body `Overlay` is the stock ZK-SMC02 overlay plate, redrawn without
 its lettering: it has the window, button, encoder and LED openings.
 
