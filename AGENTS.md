@@ -40,10 +40,10 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
   `Board_Parts`: switches (OLIMEX STEP links), `Encoder`, `LED_CW/CCW`, `LCD`, `JST_Ctrl_6P` (back, to Z -7.7);
   positions from a rectified photo (+-0.3), heights unmeasured. Known: switch leads touch the LCD tab (0.34 mm3).
 - `TMC_Board` (`App::Part`, static Placement Z -8.2, solder face to the controller, row J and plugs down):
-  ElectroCookie Mini, `TMC2209_Module` (Name `TMC2209_Module_Envelope`: StepStick PCB Z -13.94..-12.34, two headers to
-  the ElectroCookie, 16 pins -14.94..-4.8 through its holes; no clash on the board),
-  `TMC2209_Thermal_Pad` 2 + `TMC2209_Heatsink` 10 x 10 x 10 centred on the module PCB (owner photos IMG_9685-87,
-  Part boxes, `hs_*`; to Z -25.94, 10 out of the frame rear, 1.0 to the pins, 7.4 to the frame), JST XH 4P/2P/6P in row H (edited: rear walls cut), six jumpers. Board
+  ElectroCookie Mini, `TMC2209_Module` (`App::Part` of static Part shapes: PCB Z -13.94..-12.34,
+  header housings to the ElectroCookie, 16 pins -14.94..-4.8 through its holes, QFN chip below, Vref trimmer at
+  (-16.6, -3.3) on the rear face; positions from owner photos IMG_9685-87), `TMC2209_Thermal_Pad` 2 (`hs_w`,
+  `hs_pad_t`) + finned `TMC2209_Heatsink` 10 x 10 x 10 at (-9.6, 0), to Z -25.94, 1.3 clear of the trimmer, JST XH 4P/2P/6P in row H (edited: rear walls cut), six jumpers. Board
   spacing is fixed by the owner: never move the boards to suit printed parts; move `TMC_Board` if `fr_so`/`fr_t` change.
 - `Frame` (print rear face down): C-shaped plate 70.8 x 38.2 x `fr_t` 3 at Z -`case_depth` (15.86), open centre
   (Vref, heatsink) and bottom notch `notch_l/r` for the JST plugs. Controller posts D9: bolt posts (-30.9, 14.58),

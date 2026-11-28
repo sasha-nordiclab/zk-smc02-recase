@@ -42,7 +42,7 @@ on Z 0.
 | M2 x 5 pan head screw | 2 | ElectroCookie board to the frame bosses (1.7 mm pilots) |
 | ISO 4762 M2 x 5 socket head cap screw | 2 | Clamp strips to the side walls |
 | ISO 4032 M2 hex nut | 2 | In the pockets inside the side walls |
-| Aluminium heatsink 10 x 10 x 10 mm and a 2 mm thermal pad | 1 | On the rear face of the TMC2209 module, centred between the pin rows; it stands about 10 mm out of the frame rear |
+| Aluminium heatsink 10 x 10 x 10 mm and a 2 mm thermal pad | 1 | On the rear face of the TMC2209 module, between the pin rows and beside the Vref trimmer; it stands about 10 mm out of the frame rear |
 | Overlay plate: the stock one, or Body `Overlay` (0.56 mm sheet) | 1 | Slides in from inside, behind the front plate |
 
 ## Assembly
@@ -84,7 +84,7 @@ Besides the printed parts, the FreeCAD file contains these models as reference g
 | ElectroCookie Mini protoboard | `electrocookie-protoboard-cad` | see that project |
 
 The controller board, encoder, LEDs, LCD and jumper wires are simple stand-ins drawn for this project. The knob
-and the button caps are redrawn from the outer shape of the stock parts. `TMC2209_Module` is a simple stand-in (StepStick board, header strips and pins)
+and the button caps are redrawn from the outer shape of the stock parts. `TMC2209_Module` is a simple stand-in drawn for this project (StepStick board, headers, pins, chip, trimmer)
 for the BIGTREETECH TMC2209 module, whose source model cannot be redistributed. The Body `Overlay` is the stock ZK-SMC02 overlay plate, redrawn without
 its lettering: it has the window, button, encoder and LED openings.
 
