@@ -261,6 +261,8 @@ It copies the visible parts into a temporary document, so the model is not chang
 
 If this project is useful to you, you can support my work on [Ko-fi](https://ko-fi.com/nordiclab).
 
+<a href="https://ko-fi.com/C0C0JBOGL" target="_blank"><img height="36" style="border:0px;height:36px;" src="https://storage.ko-fi.com/cdn/kofi2.png?v=6" border="0" alt="Support me on Ko-fi" /></a>
+
 Related project: [electrocookie-protoboard-cad](https://github.com/sasha-nordiclab/electrocookie-protoboard-cad), STEP,
 STL and parametric FreeCAD models of ElectroCookie protoboards (CC0).
 
