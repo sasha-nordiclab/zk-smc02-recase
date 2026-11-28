@@ -5,6 +5,8 @@
 A new 3D-printed housing for the ZK-SMC02 stepper motor controller, with a TMC2209 driver built in so that the
 motor runs quietly.
 
+[![Support me on Ko-fi](https://img.shields.io/badge/Ko--fi-support%20this%20project-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/nordiclab)
+
 ## Why
 
 The ZK-SMC02 is a cheap, handy stepper controller. It has a display, a knob, CW / CCW / RUN-STOP buttons, speed
@@ -254,6 +256,13 @@ It copies the visible parts into a temporary document, so the model is not chang
 - `python3 tools/render_story.py stills render`: assembly stills.
 - `python3 tools/render_story.py parts render/parts`: one still per printed part.
 - `python3 tools/render_story.py reel render/zk-smc02_exploded_reel.mp4`: the exploded turntable video.
+
+## Support
+
+If this project is useful to you, you can support my work on [Ko-fi](https://ko-fi.com/nordiclab).
+
+Related project: [electrocookie-protoboard-cad](https://github.com/sasha-nordiclab/electrocookie-protoboard-cad), STEP,
+STL and parametric FreeCAD models of ElectroCookie protoboards (CC0).
 
 ## Licence
 
