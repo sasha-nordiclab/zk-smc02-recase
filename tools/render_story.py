@@ -56,8 +56,15 @@ def offset(o, sh):
     if n == 'Enclosure': return V(0, 0, 70)
     if n == 'ClampStrip': return V(20, 0, 70)
     if n == 'ClampStrip_L': return V(-20, 0, 70)
-    if lab.startswith('M2x5-Screw'): return V(36 if cx > 0 else -36, 0, 70)
-    if lab.startswith('M2-Nut'): return V(-9 if cx > 0 else 9, 0, 70)
+    bb = sh.BoundBox; cy = bb.Center.y
+    if 'Clamp_Fasteners' in par:  # clamp strip screws out sideways, nuts into the cavity
+        if lab.startswith('M2-Nut'): return V(-9 if cx > 0 else 9, 0, 70)
+        return V(36 if cx > 0 else -36, 0, 70)
+    if lab.startswith('M2x5-Screw') and bb.ZLength < max(bb.XLength, bb.YLength):  # radial frame screws, with the walls
+        if bb.YLength > bb.XLength: return V(0, 14 if cy > 0 else -14, 70)
+        return V(14 if cx > 0 else -14, 0, 70)
+    if lab.startswith('M3x8-Screw'): return V(0, 0, 14)  # controller board screws, out of the board front
+    if lab.startswith('M2x5-Screw'): return V(0, 0, -10)  # protoboard screws, above the lifted TMC board
     if n == 'Overlay': return V(0, 0, 40)
     if n in ('Button_CW', 'Button_CCW', 'Button_RunStop'): return V(0, 0, 22)
     if n == 'Frame': return V(0, 0, -45)
