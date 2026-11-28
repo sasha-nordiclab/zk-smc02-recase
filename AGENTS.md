@@ -59,8 +59,8 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
   `fb_pilot_d` 2.5 to Z -9.0 for ISO 4762 M3 x `fb_scr_l` 8 from the board front (head Z 0..3, 6.4 engaged);
   TR/BL necks D5.2 (D1, 47 uF capacitor) with a 1.8 taper and D3.6 x 1.4 pins. ElectroCookie bosses 3.06 high:
   D6 with through M2 pilots 1.7 at J1/A17 (kit pan-head M2 x 5, ISO 7045, from the protoboard front, 3.4 engaged),
-  D3.2 with D2 pins at A1/J17. Frame-to-enclosure: four radial countersunk ISO 7046 M2 x 5 screws (to buy) flush in
-  the walls into the corner blocks, axis `fs_z` 3.5 from the rear, teardrop pilots 1.7 x `fs_pilot_l` 4 (`td_angle`
+  D3.2 with D2 pins at A1/J17. Frame-to-enclosure: four radial pan-head ISO 7045 M2 x 5 screws (M2 kit) through the
+  walls into the corner blocks (heads 1.57 proud: outline with heads 78.1 x 48.1), axis `fs_z` 3.5 from the rear, teardrop pilots 1.7 x `fs_pilot_l` 4 (`td_angle`
   80, tip +Z): top at TR, left at TL, bottom at BL, right at BR (y +-14.58, clear of the clamp strips); 2.9 engaged.
   Bed chamfer `cs_bed_ch`; no overhangs above it.
 - `Enclosure` (print front face down, flat bed face): body `body_w` x `body_h` 75 x 45 outside
@@ -71,9 +71,8 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
   (hole offsets not measured), is Body `Overlay`, redrawn without lettering (window 31.5 x 16.26 R1.27, buttons
   D6.35, encoder D8.89, LED windows 5.59 x 3.3; `ov_*`); it drops in from the rear into the free layer
   `ov_z`..`ov_back` behind the plate, held by the plate and the cap flanges, located by the cap stems. No tabs,
-  ramps or stops. Wall holes 2.4 + 90 deg countersink `fs_csk_d` 4.2 for the four frame screws (`Encl_Frame_Screw_*`
-  Holes, sketch 1 mm outside, ffDesign teardrops tip -Z; countersink edge 1.4 from the wall rear edge, below the
-  3 mm rule: wall is only 1.8; its cone top overhangs 45 deg over 0.9). Bottom wall open over the plugs. Side walls: M2 hole 2.4 at (y 0, Z -`st_z`) through a
+  ramps or stops. Wall holes 2.4 for the four frame screws (`Encl_Frame_Screw_*`
+  Holes, no countersink, sketch 1 mm outside, ffDesign teardrops tip -Z). Bottom wall open over the plugs. Side walls: M2 hole 2.4 at (y 0, Z -`st_z`) through a
   1 mm pad (ramp `ovh_ang` 40 deg from vertical), teardrop hole tip -Z, with an M2 nut pocket 4.2 x 1.7 from inside (1.1 wall left). Bed chamfer 0.4.
 - `Knob` (stock part, fit copy): stock exterior (D13.894, 15 ribs to D14.606, top chamfer 0.38), bottom `knob_gap`
   0.17 over `cs_front`; recess D7.6 over the EC11 bushing (+0.5), bore D6.1 to 0.3 over the shaft top, D-flat
@@ -84,7 +83,7 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
 - `ClampStrip` + link `ClampStrip_L` (180 deg about Z): panel clamp strips 12 x 20 x 4.4 on the side walls,
   stepped slot (shank 2.4, head 4.4 x 2.2), front end on the panel back (`pn_t` 2 assumed, covers 0..6.9), one
   ISO 4762 M2 x 5 cap screw (to buy) into a brass M2 nut each; friction hold. Print flat, wall face down, bed chamfer.
-- `check()` (12 bodies, 12 fasteners), `lint()` OK; `case()` OK on `body_w`, `body_h`, `cs_clr`, `fr_edge`, `neck_h`, `ec_boss_h`, `fb_scr_l`, `fb_pilot_d`, `td_angle`, `ovh_ang` (angles with 'deg'), `fs_z`, `fs_csk_d`, `case_depth`,
+- `check()` (12 bodies, 12 fasteners), `lint()` OK; `case()` OK on `body_w`, `body_h`, `cs_clr`, `fr_edge`, `neck_h`, `ec_boss_h`, `fb_scr_l`, `fb_pilot_d`, `td_angle`, `ovh_ang` (angles with 'deg'), `fs_z`, `case_depth`,
   `ov_h`, `fr_corner_r` (2026-11-28), earlier on `ov_z`, `ov_w`, `fr_boss_d`, `neck_h`, `fl_m`, `cs_clr`, `st_z`, `st_t`.
 
 ## Decisions
@@ -102,6 +101,8 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
   four radial M2 screws, one per side, hold the frame in the walls. Licence CC BY-NC-SA 4.0 (non-commercial); exports STEP + STL of the printed parts only.
 - 2026-11-28: owner: no standard bezel for now; body 75 x 45, flange 83 x 53, so no connector passes the body
   outline. Nearest IEC 61554 size that fits the board: 1/8 DIN 96 x 48 (cut-out 92 x 45), a possible later adapter.
+- 2026-11-28: owner: frame screws pan head (kit) instead of countersunk; their heads stand proud, so the body goes
+  into the panel first, the frame with both boards from behind.
 
 ## Open questions
 
