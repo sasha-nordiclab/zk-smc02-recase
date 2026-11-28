@@ -22,6 +22,7 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
 | `README.md`, `LICENSE`, `LICENSES/` | public description; CC BY-NC-SA 4.0 for own work, third-party licence texts |
 | `export/step/zk-smc02_assembly.step` | whole visible assembly (third-party geometry inside, see LICENSE) |
 | `export/step/*.step`, `export/stl/*.stl` | `Enclosure`, `Frame`, `ClampStrip` (the printed parts): STEP in model coordinates, STL in print orientation on Z 0; re-export after every geometry change (MeshPart LinearDeflection 0.01, Angular 0.1) |
+| `docs/driver-board.md`, `docs/wiring-diagram.png`, `docs/photos/` | public build guide of the TMC2209 board (parts, wiring, checks, microsteps); the diagram is a copy of the governing article's `plots/wiring-diagram.png` (re-copy when it changes); photos EXIF-stripped |
 | `reference/hardware/README.md` | fastener kits on hand (M2 brass, M3 nylon) with label photos |
 | `reference/parts/tact_6x6x9.5_smt_olimex_T1102D.step` | tactile switch, OLIMEX KiCAD 3D models, Apache-2.0 |
 | `reference/parts/JST_XH_S{2,4,6}B-XH-A_*_Horizontal.step` | JST XH headers, KiCad 3D library, CC-BY-SA 4.0 + library exception |

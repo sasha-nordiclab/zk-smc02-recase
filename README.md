@@ -56,6 +56,11 @@ The driver is a BIGTREETECH TMC2209 V1.3 on an ElectroCookie 1/4-size protoboard
 4-pin motor, 2-pin 24 V and 6-pin to the controller. All wires run on the solder side. The settings used: 24 V
 supply, 1/8 microstep (MS1 and MS2 open), UART not used, and on the ZK-SMC02 menu F-09 = 160.
 
+**Build guide:** [docs/driver-board.md](docs/driver-board.md) has the parts list, the hole-by-hole wiring with
+the diagram and photos, the meter checks before power-on, the first power-on and the checks after the first run.
+
+![Wiring diagram](docs/wiring-diagram.png)
+
 Inside the housing the two boards face each other. The TMC2209 module faces the rear, so its Vref trimmer and a GND
 point stay reachable through the open frame with a screwdriver and a probe. A 10 x 10 x 10 mm heatsink on the module
 sticks out of the back.
@@ -149,8 +154,9 @@ Try these in order:
 
 ### Optional improvements
 
-- VIO. Leaving VIO open works in this build, but it is outside the TMC2209 datasheet. One wire from the +5V pin of
-  the ZK board's UART header to VIO fixes that. Measure that pin first: the manual shows +3.3 V there.
+- VIO and finer microsteps. Leaving VIO open works in this build, but it is outside the TMC2209 datasheet. One
+  wire from the +5V pin of the ZK board's UART header to VIO fixes that and lets you set 1/16 to 1/64 step: see
+  [docs/driver-board.md](docs/driver-board.md#optional-vio-and-finer-microsteps).
 - Bulk capacitor. The datasheet recommends about 100 uF on VS, close to the driver. The board has none yet.
 
 ## Printed parts
