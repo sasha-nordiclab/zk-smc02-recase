@@ -56,6 +56,99 @@ Inside the housing the two boards face each other. The TMC2209 module faces the 
 point stay reachable through the open frame with a screwdriver and a probe. A 10 x 10 x 10 mm heatsink on the module
 sticks out of the back.
 
+## Setup
+
+Sources: the ZK-SMC02 manual (menu on page 1, parameter table on page 2, buttons on page 4) and the BIGTREETECH
+TMC2209 manual.
+
+### Before the first power-on
+
+- The ZK-SMC02's own motor output stays empty. Turn its current trimmer to minimum.
+- The ZK's S1 to S3 DIP switches set only its own driver. They have no effect on the TMC2209.
+- The TMC2209 microstepping is set by MS1 and MS2. Left open, they give 1/8 step: 200 x 8 = 1600 pulses per
+  revolution. The SPREAD pin has an internal pull-down, so the driver starts in StealthChop.
+- Never plug or unplug the motor while the supply is on.
+
+### Motor current (Vref)
+
+Set the current before you connect the motor. Turn the module's trimmer and measure Vref between the trimmer screw
+and GND. The BIGTREETECH manual gives about 0.75 A per volt (factory setting 1.2 V = 0.9 A). Turning the trimmer
+clockwise lowers the current. These figures are for V1.2; the V1.3 scaling has not been confirmed.
+
+| Phase current, A | Vref, V |
+| --- | --- |
+| 0.65 | 0.87 |
+| 0.70 | 0.93 |
+| 0.80 | 1.07 |
+
+Start low and raise the current only if the motor misses steps. 0.70 A was the starting point for a 1.0 A NEMA 17
+(STEPPERONLINE 17HE08-1004S).
+
+- Adjust with the motor unplugged, using a ceramic or plastic screwdriver.
+- Keep the probe and the screwdriver away from the 24 V pins next to the trimmer. A slip onto VS once shorted the
+  trimmer screw to 24 V.
+
+### ZK-SMC02 menu
+
+| Action | Effect |
+| --- | --- |
+| Hold the knob for more than 3 s | enter the parameter menu |
+| Turn the knob | select a parameter, F-01 to F-13 (the selected one blinks) |
+| Press the knob | open its value |
+| Turn the knob | change the value |
+| Press the knob again | step through the digits, then turn to set each one from 0 to 9 |
+| Press RUN/STOP | back to the parameter list |
+| Hold the knob for more than 3 s | save and leave; the values survive power-off |
+
+### Parameters
+
+F-09 must match the TMC2209 microstepping. It is pulses per revolution divided by 10, so 160 for 1/8 step. All
+speeds and revolutions on the display are then correct.
+
+Example program: two revolutions forward, two back, repeated (a rotating drum, for example).
+
+| Parameter | Value | Meaning |
+| --- | --- | --- |
+| F-01 | P06 | forward F-02 pulses, pause F-07, reverse F-04 pulses, pause F-08, repeat F-06 times |
+| F-09 | 160 | 1600 pulses per revolution (200 steps x 1/8) |
+| F-02 | 3200 | forward pulses = 2 revolutions; entered as high part H000, low part 3200 (press the knob to switch) |
+| F-04 | 3200 | reverse pulses = 2 revolutions |
+| F-03 | 80.0 | forward speed, rpm |
+| F-05 | 80.0 | reverse speed, rpm |
+| F-07 | 0.4 | pause after forward, s |
+| F-08 | 0.4 | pause after reverse, s |
+| F-06 | cycles, or `----` | number of cycles, 0 to 9999, or endless |
+| F-10 | 1 | second display line shows the cycle count (0 shows the delay) |
+| F-11 | 0 | RUN/STOP slows down, then stops (1 stops at once) |
+| F-12 | 010 | acceleration level, 001 slowest to 100 fastest; default 020 |
+| F-13 | 001 | device address; leave as is |
+
+### Running
+
+1. Save and leave the menu.
+2. Press CW. The cycle is two revolutions forward, a pause, two back, a pause, and so on.
+3. RUN/STOP stops it. With F-11 = 0 the motor slows down first.
+4. Turning the knob while the motor runs changes the speed, so leave it alone during a run.
+
+At 80 rpm two revolutions take 1.5 s without acceleration. With 0.4 s pauses one cycle lasts at least 3.8 s. Time
+a real cycle before you calculate F-06 for a given run time.
+
+### If the motor clicks when it reverses
+
+Try these in order:
+
+1. Make the pauses F-07 and F-08 longer, 0.3 to 0.5 s. StealthChop reacts slowly to sudden changes of speed, and
+   a load can turn the motor back during an instant reversal.
+2. Lower the acceleration F-12 from 020 to about 005 to 010.
+3. Run the motor without its load. If the click goes away, it comes from backlash in the drive; if it stays, it
+   comes from the driver.
+
+### Optional improvements
+
+- VIO. Leaving VIO open works in this build, but it is outside the TMC2209 datasheet. One wire from the +5V pin of
+  the ZK board's UART header to VIO fixes that. Measure that pin first: the manual shows +3.3 V there.
+- Bulk capacitor. The datasheet recommends about 100 uF on VS, close to the driver. The board has none yet.
+
 ## Printed parts
 
 ![Enclosure](render/parts/zk-smc02_Enclosure.png)
