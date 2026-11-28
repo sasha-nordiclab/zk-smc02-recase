@@ -23,6 +23,7 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
 | `reference/hardware/README.md` | fastener kits on hand (M2 brass, M3 nylon) with label photos |
 | `reference/parts/tact_6x6x9.5_smt_olimex_T1102D.step` | tactile switch, OLIMEX KiCAD 3D models, Apache-2.0 |
 | `reference/parts/JST_XH_S{2,4,6}B-XH-A_*_Horizontal.step` | JST XH headers, KiCad 3D library, CC-BY-SA 4.0 + library exception |
+| `reference/local-only/` | git-ignored, never publish: official BTT TMC2209 V1.3 STEP (github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver, no licence) |
 
 ## Knowledge base (read before electrical or layout decisions)
 
@@ -41,10 +42,11 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
   positions from a rectified photo (+-0.3), heights unmeasured. Known: switch leads touch the LCD tab (0.34 mm3).
 - `TMC_Board` (`App::Part`, static Placement Z -8.2, solder face to the controller, row J and plugs down):
   ElectroCookie Mini, `TMC2209_Module` (`App::Part` of static Part shapes: PCB Z -13.94..-12.34,
-  header housings to the ElectroCookie, 16 pins -14.94..-4.8 through its holes, QFN chip below; layout from the
-  BIQU TMC2209 manual section 4 (V1.2 drawing, same as the owner's V1.3): VM/EN end at -X, VM row at -Y, Vref
-  trimmer at that end (-19.29, -3.3), 0.8 from the edge), `TMC2209_Thermal_Pad` 2 (`hs_w`, `hs_pad_t`) + finned
-  `TMC2209_Heatsink` 10 x 10 x 10 on the cooling pad 8.81 x 10.19 at (-10.8, -0.2), to Z -25.94, 2.3 to the trimmer, JST XH 4P/2P/6P in row H (edited: rear walls cut), six jumpers. Board
+  19 header housings + pins (DIAG/INDEX/VREF end on the protoboard face), QFN 5 x 5 x 0.76 below, Vref trimmer
+  4.11 x 3.3 x 1.45 at (-19.68, -2.51), 0.26 from the VM/EN edge (-X; VM row at -Y): all from the official BTT
+  STEP (`reference/local-only/BTT_TMC2209_V1.3.step`, git-ignored, no licence: local use only; map
+  x_w = -1.27 - y_btt, y_w = 7.62 - x_btt, z_w = -13.94 - z_btt). `TMC2209_Thermal_Pad` 2 (`hs_w`, `hs_pad_t`) +
+  finned `TMC2209_Heatsink` 10 x 10 x 10 on the cooling pad 8.81 x 10.19 (BIQU manual) at (-10.8, -0.2), to Z -25.94, JST XH 4P/2P/6P in row H (edited: rear walls cut), six jumpers. Board
   spacing is fixed by the owner: never move the boards to suit printed parts; move `TMC_Board` if `fr_so`/`fr_t` change.
 - `Frame` (print rear face down): C-shaped plate 70.8 x 38.2 x `fr_t` 3 at Z -`case_depth` (15.86), open centre
   (Vref, heatsink) and bottom notch `notch_l/r` for the JST plugs. Controller posts D9: bolt posts (-30.9, 14.58),

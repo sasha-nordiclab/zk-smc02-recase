@@ -2,3 +2,4 @@
 *.fcbak
 .DS_Store
 lancedb/
+reference/local-only/
