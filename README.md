@@ -46,8 +46,8 @@ on Z 0.
 
 ## Assembly
 
-1. Put the three button caps into the overlay holes from inside, flange first towards you, then put the overlay
-   plate in from inside, tilted, with its edges past the ramps under the two board tabs. Lay it
+1. Push the three button caps through the overlay holes from behind; their flanges stay behind the plate. Then
+   put the overlay plate, with the caps in it, in from inside, tilted, with its edges past the ramps under the two board tabs. Lay it
    flat about 1.3 mm left of its place, then slide it right against the stops along the top and right walls. The
    bottom-right tab then holds it from behind.
 2. Put the controller board face down into the enclosure. Its two free holes sit on the tab pilots.
