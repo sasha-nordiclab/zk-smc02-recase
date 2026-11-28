@@ -61,7 +61,8 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
   radial countersunk ISO 7046 M2 x 5 screws (to buy; kit pan heads cannot hide) flush in the walls, into `fs_lug` 5
   lugs `fs_lug_h` 3 high (top Z -9.86, under the TR/BL neck zone), axis `fs_z` 3.5 from the rear, pilots 1.7 x
   `fs_pilot_l` 4: top at TR post (x 30.9), right at y -`fs_side_y` 8.8 (clear of the clamp strip), bottom and left by
-  polar 180 deg; 2.9 thread engagement. Clearances 0.3 (`JST_ZK_6P`) .. 0.5.
+  polar 180 deg; 2.9 thread engagement; pilots are FusedFilamentDesign teardrops (`td_angle` 80, tip +Z). Bed
+  chamfer `cs_bed_ch` on all rear-face edges. Clearances 0.3 (`JST_ZK_6P`) .. 0.5.
 - `Enclosure` (print front face down, flat bed face): flange 83.0 x 50.4 (`fl_m` 4), walls `cs_wall` 1.8 to the
   frame rear (outside 75.0 x 42.4, `cs_clr` 0.3 to the frame, cavity corners `cs_r_in` 1.5). Front plate
   `cs_plate_t` 1.806 from `ov_back`; window = overlay minus `ov_ledge` 3.0 (62.7 x 29.8; hides the overlay edge
@@ -70,8 +71,9 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
   D6.35, encoder D8.89, LED windows 5.59 x 3.3; `ov_*`); it drops in from the rear into the free layer
   `ov_z`..`ov_back` behind the plate, held by the plate and the cap flanges, located by the cap stems. No tabs,
   ramps or stops. Wall holes 2.4 + 90 deg countersink `fs_csk_d` 4.2 for the four frame screws (`Encl_Frame_Screw_*`
-  Holes, sketch 1 mm outside; countersink edge 1.4 from the wall rear edge, below the 3 mm rule: wall is only 1.8). Bottom wall open over the plugs. Side walls: M2 hole 2.4 at (y 0, Z -`st_z`) through a
-  1 mm pad (40 deg ramp) with an M2 nut pocket 4.2 x 1.7 from inside (1.1 wall left). Bed chamfer 0.4.
+  Holes, sketch 1 mm outside, ffDesign teardrops tip -Z; countersink edge 1.4 from the wall rear edge, below the
+  3 mm rule: wall is only 1.8; its cone top overhangs 45 deg over 0.9). Bottom wall open over the plugs. Side walls: M2 hole 2.4 at (y 0, Z -`st_z`) through a
+  1 mm pad (ramp `ovh_ang` 40 deg from vertical), teardrop hole tip -Z, with an M2 nut pocket 4.2 x 1.7 from inside (1.1 wall left). Bed chamfer 0.4.
 - `Knob` (stock part, fit copy): stock exterior (D13.894, 15 ribs to D14.606, top chamfer 0.38), bottom `knob_gap`
   0.17 over `cs_front`; recess D7.6 over the EC11 bushing (+0.5), bore D6.1 to 0.3 over the shaft top, D-flat
   fill (one XZ profile `Knob_Flat_Profile`, 45 deg underside, gap = bore clearance; `knob_flat` derived) on the `Encoder` shaft flat (`enc_flat` 4.5 x `enc_flat_l` 7, assumed).
@@ -80,8 +82,8 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
   the plunger at `tact_h` 9.5 (assumed), apex Z 10.5 (1.2 proud of the front). Stock parts, fit copies.
 - `ClampStrip` + link `ClampStrip_L` (180 deg about Z): panel clamp strips 12 x 20 x 4.4 on the side walls,
   stepped slot (shank 2.4, head 4.4 x 2.2), front end on the panel back (`pn_t` 2 assumed, covers 0..6.9), one
-  ISO 4762 M2 x 5 cap screw (to buy) into a brass M2 nut each; friction hold. Print flat, wall face down.
-- `check()` (12 bodies, 12 fasteners), `lint()` OK; `case()` OK on `fs_z`, `fs_csk_d`, `fs_side_y`, `fb_scr_l`, `case_depth`,
+  ISO 4762 M2 x 5 cap screw (to buy) into a brass M2 nut each; friction hold. Print flat, wall face down, bed chamfer.
+- `check()` (12 bodies, 12 fasteners), `lint()` OK; `case()` OK on `td_angle`, `ovh_ang` (pass angles with 'deg'), `fs_z`, `fs_csk_d`, `fs_side_y`, `fb_scr_l`, `case_depth`,
   `ov_h`, `fr_corner_r` (2026-11-28), earlier on `ov_z`, `ov_w`, `fr_cb_d`, `fr_bolt_d`, `fr_boss_d`, `neck_h`, `fl_m`, `cs_clr`, `st_z`, `st_t`.
 
 ## Decisions
