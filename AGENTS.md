@@ -83,7 +83,7 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
 - `ClampStrip` + link `ClampStrip_L` (180 deg about Z): panel clamp strips 12 x 20 x 4.4 on the side walls,
   stepped slot (shank 2.4, head 4.4 x 2.2), front end on the panel back (`pn_t` 2 assumed, covers 0..6.9), one
   ISO 4762 M2 x 5 cap screw (to buy) into a brass M2 nut each; friction hold. Print flat, wall face down, bed chamfer.
-- `check()` (12 bodies, 12 fasteners), `lint()` OK; `case()` OK on `fb_scr_l`, `fb_pilot_d`, `td_angle`, `ovh_ang` (pass angles with 'deg'), `fs_z`, `fs_csk_d`, `fs_side_y`, `fb_scr_l`, `case_depth`,
+- `check()` (12 bodies, 12 fasteners), `lint()` OK; `case()` OK on `fr_edge`, `neck_h`, `ec_boss_h`, `fb_scr_l`, `fb_pilot_d`, `td_angle`, `ovh_ang` (angles with 'deg'), `fs_z`, `fs_csk_d`, `case_depth`,
   `ov_h`, `fr_corner_r` (2026-11-28), earlier on `ov_z`, `ov_w`, `fr_boss_d`, `neck_h`, `fl_m`, `cs_clr`, `st_z`, `st_t`.
 
 ## Decisions
