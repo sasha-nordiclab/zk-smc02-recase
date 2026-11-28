@@ -13,7 +13,8 @@ no exact control of the phase current.
 
 This project keeps everything that is good about the ZK-SMC02 and replaces only the part that is not:
 
-- **Recase.** The stock housing is replaced by a printed one of about the same size. It holds the controller board
+- **Recase.** The stock housing and the stock driver board are removed. A printed housing of about the same size
+  takes their place. It holds the controller board
   and the new driver board in one compact block that mounts in a panel cut-out.
 - **TMC2209 integration.** The controller no longer drives the motor itself. It only sends STEP/DIR pulses to a
   BIGTREETECH TMC2209 module, which drives the motor in StealthChop mode: near-silent, smooth motion. The motor
@@ -63,8 +64,8 @@ TMC2209 manual.
 
 ### Before the first power-on
 
-- The ZK-SMC02's own motor output stays empty. Turn its current trimmer to minimum.
-- The ZK's S1 to S3 DIP switches set only its own driver. They have no effect on the TMC2209.
+- Only the ZK-SMC02 controller board (silkscreened ZK-SMC01-V3) is used. The stock driver board is removed,
+  together with its motor output, current trimmer and S1 to S3 microstep switches.
 - The TMC2209 microstepping is set by MS1 and MS2. Left open, they give 1/8 step: 200 x 8 = 1600 pulses per
   revolution. The SPREAD pin has an internal pull-down, so the driver starts in StealthChop.
 - Never plug or unplug the motor while the supply is on.

@@ -83,6 +83,9 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
 
 ## Decisions
 
+- 2026-11-28: the stock ZK driver board (motor output, current trimmer, S1-S3 DIP switches) is thrown away; only
+  the ZK-SMC01-V3 controller board is used.
+
 - 2026-11-27: both boards on one printed frame, all supports printed; standoff kits not used. TMC parts face the
   rear so the Vref trimmer stays reachable. Stock housing redone at about its size, frame rear flush with its rear.
 - 2026-11-28: overlay inserted from inside behind the front plate; no inserts in the tabs (they broke out); clamp
