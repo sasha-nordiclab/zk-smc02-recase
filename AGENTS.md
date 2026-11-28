@@ -56,7 +56,8 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
   (Vref, heatsink) and bottom notch `notch_l/r` for the JST plugs; corners `fr_corner_r` 1.2. Controller posts D9:
   screw posts TL (-30.9, 14.58) and BR with pilots `fb_pilot_d` 2.5 from the board seat (Z -1.6) down to Z -9.0 for
   thread-forming ISO 4762 M3 x `fb_scr_l` 8 screws from the board front (head Z 0..3, 6.4 engaged); pinned posts TR, BL
-  with D5.2 necks (D1, 47 uF capacitor) and D3.6 x 1.4 pins. ElectroCookie bosses 3.06 high: M2 pilots 1.7 at J1/A17,
+  with D5.2 necks (D1, 47 uF capacitor) and D3.6 x 1.4 pins. ElectroCookie bosses 3.06 high: M2 pilots 1.7 at J1/A17 (kit pan-head M2 x 5, ISO 7045, from the protoboard
+  front, 3.4 engaged),
   D2 pins at A1/J17. Frame-to-enclosure: four
   radial countersunk ISO 7046 M2 x 5 screws (to buy; kit pan heads cannot hide) flush in the walls, into `fs_lug` 5
   lugs `fs_lug_h` 3 high (top Z -9.86, under the TR/BL neck zone), axis `fs_z` 3.5 from the rear, pilots 1.7 x
