@@ -42,7 +42,7 @@ on Z 0.
 | M2 x 5 pan head screw | 2 | ElectroCookie board to the frame bosses (1.7 mm pilots) |
 | ISO 4762 M2 x 5 socket head cap screw | 2 | Clamp strips to the side walls |
 | ISO 4032 M2 hex nut | 2 | In the pockets inside the side walls |
-| Aluminium heatsink 10 x 10 x 10 mm and a 2 mm thermal pad | 1 | On the rear face of the TMC2209 module, between the pin rows and beside the Vref trimmer; it stands about 10 mm out of the frame rear |
+| Aluminium heatsink 10 x 10 x 10 mm and a 2 mm thermal pad | 1 | On the rear face of the TMC2209 module, on its cooling pad (8.81 x 10.19 mm, next to the Vref trimmer); it stands about 10 mm out of the frame rear |
 | Overlay plate: the stock one, or Body `Overlay` (0.56 mm sheet) | 1 | Slides in from inside, behind the front plate |
 
 ## Assembly
