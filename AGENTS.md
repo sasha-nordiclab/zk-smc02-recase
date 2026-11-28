@@ -53,19 +53,20 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
   JST XH 4P/2P/6P in row H (edited: rear walls cut), six jumpers. Board
   spacing is fixed by the owner: never move the boards to suit printed parts; move `TMC_Board` if `fr_so`/`fr_t` change.
 - `Frame` (print rear face down): C-shaped plate 70.8 x 38.2 x `fr_t` 3 at Z -`case_depth` (15.86), open centre
-  (Vref, heatsink) and bottom notch `notch_l/r` for the JST plugs. Controller posts D9: bolt posts (-30.9, 14.58),
-  (30.9, -14.58) with D3.4 + counterbore 6.2 x 3.2 from the rear; pinned posts at the other diagonal taper to D5.2
-  necks (D1 and the 47 uF capacitor) with D3.6 x 1.4 pins. ElectroCookie bosses 3.06 high: M2 pilots 1.7 at
+  (Vref, heatsink) and bottom notch `notch_l/r` for the JST plugs. Controller posts D9: bolt posts on the top edge (+-30.9, 14.58)
+  with D3.4 + counterbore 6.2 x 3.2 from the rear (the top-right one runs through its D5.2 neck: 0.9 wall); pinned
+  posts on the bottom edge (D3.6 x 1.4 pins); necks D5.2 at bottom-left and top-right (D1 and the 47 uF capacitor).
+  Frame corners `fr_corner_r` 1.2 (cavity corners `cs_r_in` 1.5). ElectroCookie bosses 3.06 high: M2 pilots 1.7 at
   J1/A17, D2 pins at A1/J17. Counterbore ceilings: sacrificial layer `cb_sac_t` 0.2 over the bolt hole (`Frame_Sacrificial_Layer`, owner). Clearances 0.3 (`JST_ZK_6P`) .. 0.5.
 - `Enclosure` (print front face down, flat bed face): flange 83.0 x 50.4 (`fl_m` 4), walls `cs_wall` 1.8 to the
   frame rear (outside 75.0 x 42.4, `cs_clr` 0.3 to the frame). Front plate `cs_plate_t` 1.806 from `ov_back`;
-  window = overlay minus `ov_ledge` 1.0. The rigid overlay `ov_w` x `ov_h` x `ov_t` 67.06 x 31.86 x 0.56 (STEP, not
-  measured) is Body `Overlay`, redrawn without lettering (R0.381, window 31.5 x 16.26 R1.27,
+  window = overlay minus `ov_ledge` 1.0. The rigid overlay `ov_w` x `ov_h` x `ov_t` 68.7 x 35.8 (measured) x 0.56,
+  placed centred on the origin (hole offsets not measured), is Body `Overlay`, redrawn without lettering (R0.381, window 31.5 x 16.26 R1.27,
   buttons D6.35, encoder D8.89, LED windows 5.59 x 3.3; `ov_*`); it slides in from inside into the layer `ov_z`..`ov_back` behind the plate;
-  `Encl_Overlay_Stops` fills that layer along the top and right walls. Board tabs Z 0..`ov_z`: top-left one from the
-  top wall, bottom-right one from the right wall, each with a 45 deg ramp under it for the overlay
-  (`Encl_Overlay_Ramp`, `_Ramp_Y`), both starting `tab_ramp_e` 1.5 from the hole axis: the bottom-right tab top
-  reaches 1.3 under the overlay edge (overlay goes in 1.3 left, then slides right); material over each pilot to Z 5.4. Tab pilots 2.5 x 3.4 for thread-forming ISO 4762 M3 x 16 screws from the frame
+  `Encl_Overlay_Stops` fills that layer along the top and right walls. Board tabs Z 0..`ov_z`: both from the top
+  wall (top-right = sketch mirror of top-left), one 45 deg ramp under both (`Encl_Overlay_Ramp`, YZ, midplane)
+  starting `tab_ramp_e` 2.1 from the hole axis: ledges at y 16.68, 1.2 over the overlay top edge. Overlay goes in
+  top edge first along the ramps, lies flat 1.3 low (0.16 to the bottom wall), slides up; material over pilots to Z 4.8. Tab pilots 2.5 x 3.4 for thread-forming ISO 4762 M3 x 16 screws from the frame
   rear (through post and board, tip Z 3.34). Bottom wall open over the plugs. Side walls: M2 hole 2.4 at
   (y 0, Z -`st_z`) through a 1 mm pad (40 deg ramp) with an M2 nut pocket 4.2 x 1.7 from inside (1.1 wall left;
   wall + pad <= 2.8 so the board slides past: no M3 nut fits). Bed chamfer 0.4. Tree rebuilt 2026-11-28: no
@@ -79,7 +80,7 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
 - `ClampStrip` + link `ClampStrip_L` (180 deg about Z): panel clamp strips 12 x 20 x 4.4 on the side walls,
   stepped slot (shank 2.4, head 4.4 x 2.2), front end on the panel back (`pn_t` 2 assumed, covers 0..6.9), one
   ISO 4762 M2 x 5 cap screw (to buy) into a brass M2 nut each; friction hold. Print flat, wall face down.
-- `check()`, `lint()` OK; `case()` OK on `ov_z`, `tab_r`, `ov_w`, `fr_cb_d`, `fr_bolt_d` (2026-11-28), earlier on `case_depth`, `fr_boss_d`,
+- `check()`, `lint()` OK; `case()` OK on `ov_h`, `fr_corner_r`, `tab_ramp_e`, `ov_z`, `tab_r`, `ov_w`, `fr_cb_d`, `fr_bolt_d` (2026-11-28), earlier on `case_depth`, `fr_boss_d`,
   `neck_h`, `fl_m`, `ov_w`, `cs_clr`, `st_z`, `st_t`.
 
 ## Decisions
@@ -94,12 +95,12 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
   rear so the Vref trimmer stays reachable. Stock housing redone at about its size, frame rear flush with its rear.
 - 2026-11-28: overlay inserted from inside behind the front plate; no inserts in the tabs (they broke out); clamp
   strips on M2 cap screws with nuts inside the walls. Owner: the 45 deg tab ramps are acceptable (exception to the
-  40 deg rule). Licence CC BY-NC-SA 4.0 (non-commercial); exports STEP + STL of the printed parts only.
+  40 deg rule). Both board screws on the long top edge, overlay slides up under both tabs. Licence CC BY-NC-SA 4.0 (non-commercial); exports STEP + STL of the printed parts only.
 
 ## Open questions
 
-0. Bottom-right tab: 1.3 ledge over the 0.61 overlay slot, watch for droop on the first print.
-0. Panel thickness (`pn_t`) and cut-out (body 75.0 x 42.4, suggest 75.6 x 43.0); real overlay size, LED height.
+0. Top tabs: 1.2 ledges over the 0.61 overlay slot; overlay hole offsets from its edges (caliper) may shift it.
+0. Panel thickness (`pn_t`) and cut-out (body 75.0 x 42.4, suggest 75.6 x 43.0); LED height.
 1. Caliper: tact switch height (`tact_h`), encoder shaft type and bushing height, P1/P2 height and X/Y, capacitor height, JST height, front component heights, board thickness, heatsink.
 2. Coupons: M2 pilot 1.7, M3 pilot 2.5, M2 nut pocket 4.2, M3 cap head under the counterbore.
 
