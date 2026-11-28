@@ -53,26 +53,29 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
   JST XH 4P/2P/6P in row H (edited: rear walls cut), six jumpers. Board
   spacing is fixed by the owner: never move the boards to suit printed parts; move `TMC_Board` if `fr_so`/`fr_t` change.
 - `Frame` (print rear face down; rebuilt 2026-11-28 point-symmetric: plate + TL/TR half + one 180 deg polar): C-shaped
-  plate `fr_hw`, `fr_hh` = cavity - `cs_clr` (70.8 x 40.8) x `fr_t` 3 at Z -`case_depth` (15.86), open centre (Vref, heatsink), bottom notch `notch_l/r`
+  plate `fr_hw`, `fr_hh` = cavity - `cs_clr` (74.8 x 44.8) x `fr_t` 3 at Z -`case_depth` (15.86), open centre (Vref, heatsink), bottom notch `notch_l/r`
   for the JST plugs, corners `fr_corner_r` 1.2. Corner blocks from `fr_blk`/2 inside each board hole to the frame edges, `fr_so` -
   `neck_h` high (top Z -9.6). On them: TL/BR posts `fr_boss_d` 8.4 to the board seat (Z -1.6) with pilots
   `fb_pilot_d` 2.5 to Z -9.0 for ISO 4762 M3 x `fb_scr_l` 8 from the board front (head Z 0..3, 6.4 engaged);
   TR/BL necks D5.2 (D1, 47 uF capacitor) with a 1.8 taper and D3.6 x 1.4 pins. ElectroCookie bosses 3.06 high:
   D6 with through M2 pilots 1.7 at J1/A17 (kit pan-head M2 x 5, ISO 7045, from the protoboard front, 3.4 engaged),
-  D3.2 with D2 pins at A1/J17. Frame-to-enclosure: four radial ISO 4762 M2 x 5 cap screws (to buy, as on the clamp strips)
-  through the walls into the corner blocks (heads 2.0 proud: outline with heads 79 x 49), axis `fs_z` 3.5 from the rear, teardrop pilots 1.7 x `fs_pilot_l` 4 (`td_angle`
-  80, tip +Z): top at TR, left at TL, bottom at BL, right at BR (y +-14.58, clear of the clamp strips); 2.9 engaged.
-  Bed chamfer `cs_bed_ch`; no overhangs above it.
-- `Enclosure` (print front face down, flat bed face): body `body_w` x `body_h` 75 x 45 outside
-  (owner: round numbers; `JST_Ctrl_6P` front y -21.83 stays 0.67 inside), flange 83 x 53 (`fl_m` 4), walls `cs_wall`
-  1.8 to the frame rear (`cs_clr` 0.3 to the frame, cavity corners `cs_r_in` 1.5). Front plate
+  D3.2 with D2 pins at A1/J17. Frame notches `Frame_Notch_*`
+  (`fs_boss_t` deep under the wall bosses, through all Z so the frame slides in from the rear, bed-chamfered).
+  Frame-to-enclosure: four radial ISO 4762 M2 x 5 cap screws (to buy), heads hidden in U-slot counterbores
+  `fs_cb_d` 4.4 x `fs_cb_t` 2.2 open to the rear edge (0.2 below the surface), 3.3 engaged; axis `fs_z` 3.5 from the rear, teardrop pilots
+  1.7 from the notch floor, 1 mm + `fs_boss_t` + `fs_pilot_l` 4 (`td_angle` 80, tip +Z): top at TR, left at TL, bottom at BL,
+  right at BR (y +-14.58, clear of the clamp strips). Bed chamfer `cs_bed_ch`; no overhangs above it.
+- `Enclosure` (print front face down, flat bed face): body `body_w` x `body_h` 79 x 49 outside
+  (`JST_Ctrl_6P` front y -21.83 is 0.87 inside the cavity face y -22.7), flange 87 x 57 (`fl_m` 4), walls `cs_wall`
+  1.8 to the frame rear (`cs_clr` 0.3 to the frame, cavity corners `cs_r_in` 1.5); local inner bosses `fs_boss_t` 1.8 (wall 3.6)
+  at the four frame screws, from the rear edge to the adjacent corner, 40 deg ramp forward (`fs_boss_rim` 3). Front plate
   `cs_plate_t` 1.806 from `ov_back`; window = overlay minus `ov_ledge` 3.0 (62.7 x 29.8; hides the overlay edge
   notches, owner). The rigid overlay `ov_w` x `ov_h` x `ov_t` 68.7 x 35.8 (measured) x 0.56, centred on the origin
   (hole offsets not measured), is Body `Overlay`, redrawn without lettering (window 31.5 x 16.26 R1.27, buttons
   D6.35, encoder D8.89, LED windows 5.59 x 3.3; `ov_*`); it drops in from the rear into the free layer
   `ov_z`..`ov_back` behind the plate, held by the plate and the cap flanges, located by the cap stems. No tabs,
   ramps or stops. Wall holes 2.4 for the four frame screws (`Encl_Frame_Screw_*`
-  Holes, no countersink, sketch 1 mm outside, ffDesign teardrops tip -Z). Bottom wall open over the plugs. Side walls: M2 hole 2.4 at (y 0, Z -`st_z`) through a
+  Holes through wall + boss, sketch 1 mm outside, ffDesign teardrops tip -Z, counterbore U-slots `Encl_Counterbore_*`). Bottom wall open over the plugs. Side walls: M2 hole 2.4 at (y 0, Z -`st_z`) through a
   1 mm pad (ramp `ovh_ang` 40 deg from vertical), teardrop hole tip -Z, with an M2 nut pocket 4.2 x 1.7 from inside (1.1 wall left). Bed chamfer 0.4.
 - `Knob` (stock part, fit copy): stock exterior (D13.894, 15 ribs to D14.606, top chamfer 0.38), bottom `knob_gap`
   0.17 over `cs_front`; recess D7.6 over the EC11 bushing (+0.5), bore D6.1 to 0.3 over the shaft top, D-flat
@@ -83,7 +86,7 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
 - `ClampStrip` + link `ClampStrip_L` (180 deg about Z): panel clamp strips 12 x 20 x 4.4 on the side walls,
   stepped slot (shank 2.4, head 4.4 x 2.2), front end on the panel back (`pn_t` 2 assumed, covers 0..6.9), one
   ISO 4762 M2 x 5 cap screw (to buy) into a brass M2 nut each; friction hold. Print flat, wall face down, bed chamfer.
-- `check()` (12 bodies, 12 fasteners), `lint()` OK; `case()` OK on `body_w`, `body_h`, `cs_clr`, `fr_edge`, `neck_h`, `ec_boss_h`, `fb_scr_l`, `fb_pilot_d`, `td_angle`, `ovh_ang` (angles with 'deg'), `fs_z`, `case_depth`,
+- `check()` (12 bodies, 12 fasteners), `lint()` OK; `case()` OK on `body_w`, `body_h`, `fs_boss_t` (<= 2.2: at 2.4 the frame notch cuts the TL/BR posts), `fs_cb_d`, `cs_clr`, `fr_edge`, `neck_h`, `ec_boss_h`, `fb_scr_l`, `fb_pilot_d`, `td_angle`, `ovh_ang` (angles with 'deg'), `fs_z`, `case_depth`,
   `ov_h`, `fr_corner_r` (2026-11-28), earlier on `ov_z`, `ov_w`, `fr_boss_d`, `neck_h`, `fl_m`, `cs_clr`, `st_z`, `st_t`.
 
 ## Decisions
@@ -99,15 +102,14 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
 - 2026-11-28: overlay inserted from inside behind the front plate; clamp strips on M2 cap screws with nuts inside the
   walls. Owner: no board tabs in the enclosure (ramps and ledges overhang too much); the frame holds both boards and
   four radial M2 screws, one per side, hold the frame in the walls. Licence CC BY-NC-SA 4.0 (non-commercial); exports STEP + STL of the printed parts only.
-- 2026-11-28: owner: no standard bezel for now; body 75 x 45, flange 83 x 53, so no connector passes the body
-  outline. Nearest IEC 61554 size that fits the board: 1/8 DIN 96 x 48 (cut-out 92 x 45), a possible later adapter.
-- 2026-11-28: owner: frame screws ISO 4762 M2 x 5 cap screws (hex socket, as on the clamp strips) instead of
-  countersunk; their heads stand proud, so the body goes into the panel first, the frame with both boards from behind.
+- 2026-11-28: owner: no standard bezel for now. Nearest IEC 61554 size that fits the board: 1/8 DIN 96 x 48 (cut-out 92 x 45), a possible later adapter.
+- 2026-11-28: owner: frame screws ISO 4762 M2 x 5 with hidden heads; walls stay 1.8, thick only at the screws (local
+  bosses), the frame is enlarged to fill the cavity; body 79 x 49, flange 87 x 57.
 
 ## Open questions
 
 0. Overlay hole offsets from its edges (photo: ~1.7 right, ~0.9 up vs centred): caps locate it, 1.3/1.5 free in the cavity.
-0. Panel thickness (`pn_t`) and cut-out (body 75 x 45, suggest 75.6 x 45.6); LED height.
+0. Panel thickness (`pn_t`) and cut-out (body 79 x 49, suggest 79.6 x 49.6); LED height.
 1. Caliper: tact switch height (`tact_h`), encoder shaft type and bushing height, P1/P2 height and X/Y, capacitor height, JST height, front component heights, board thickness, heatsink.
 2. Coupons: M2 pilot 1.7 (also radial), M2 nut pocket 4.2, M3 pilot 2.5.
 
