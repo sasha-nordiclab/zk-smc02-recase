@@ -18,7 +18,7 @@ HERE = os.path.abspath(sys.argv[3]) if len(sys.argv) > 3 else os.path.join(tempf
 RAW, COMP, TEST = [os.path.join(HERE, d) for d in ('raw', 'comp', 'test')]
 DOC = 'zk_smc02_recase'
 SS, FPS = 1.5, 30
-PARTS = ['Enclosure', 'Frame', 'ClampStrip', 'Overlay', 'Knob', 'Button_CW', 'Button_RunStop']
+PARTS = ['Enclosure', 'Frame', 'ClampStrip']
 
 
 def rpc():

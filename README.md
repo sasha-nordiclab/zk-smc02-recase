@@ -152,22 +152,19 @@ Try these in order:
 
 ## Printed parts
 
-![Enclosure](render/parts/zk-smc02_Enclosure.png)
-
-| | | | |
-| --- | --- | --- | --- |
-| ![Frame](render/parts/zk-smc02_Frame.png) | ![Clamp strip](render/parts/zk-smc02_ClampStrip.png) | ![Knob](render/parts/zk-smc02_Knob.png) | ![Overlay](render/parts/zk-smc02_Overlay.png) |
-| ![Button CW / CCW](render/parts/zk-smc02_Button_CW.png) | ![Button RUN-STOP](render/parts/zk-smc02_Button_RunStop.png) | | |
+| Enclosure | Frame | Clamp strip |
+| --- | --- | --- |
+| ![Enclosure](render/parts/zk-smc02_Enclosure.png) | ![Frame](render/parts/zk-smc02_Frame.png) | ![Clamp strip](render/parts/zk-smc02_ClampStrip.png) |
 
 | Part | File | Qty | Print orientation |
 | --- | --- | --- | --- |
 | Enclosure: front plate, flange and walls | `Enclosure` | 1 | front face on the bed |
 | Frame: carries both boards | `Frame` | 1 | rear face on the bed |
 | Clamp strip: holds the housing in a panel cut-out | `ClampStrip` | 2 | flat, wall face on the bed |
-| Knob for the EC11 encoder (D shaft 6 mm, flat 4.5) | `Knob` | 1 | bottom face on the bed |
-| Button cap CW / CCW (domed) | `Button_CW` | 2 | flange on the bed |
-| Button cap RUN-STOP (flatter dome) | `Button_RunStop` | 1 | flange on the bed |
-| Overlay plate, if the stock one is missing (0.56 mm sheet) | `Overlay` | 1 | flat |
+
+Reused from the stock ZK-SMC02, not printed: the knob, the three button caps and the front overlay plate with its
+display window. The model contains them as fitted copies (`Knob`, `Button_CW` / `Button_CCW`, `Button_RunStop`,
+`Overlay`, redrawn without lettering) to check the fit.
 
 Files are in `export/`:
 
@@ -198,11 +195,12 @@ plus the heatsink.
 | ISO 4762 M2 x 5 socket head cap screw | 2 | clamp strips to the side walls |
 | ISO 4032 M2 hex nut | 2 | in the pockets inside the side walls |
 | Aluminium heatsink 10 x 10 x 10 mm and a 2 mm thermal pad | 1 | on the TMC2209 cooling pad, next to the Vref trimmer |
-| Overlay plate: the stock one, or the printed `Overlay` | 1 | behind the front plate |
+| From the stock ZK-SMC02: knob, 3 button caps, overlay plate with window | 1 set | knob on the encoder shaft; caps and overlay behind the front plate |
 
 ## Assembly
 
-1. Push the three button caps through the overlay holes from behind. Their flanges stay behind the plate.
+1. Take the knob, the three button caps and the overlay plate from the stock housing. Push the caps through the
+   overlay holes from behind; their flanges stay behind the plate.
 2. Put the overlay plate, with the caps in it, in from inside.
    - Tilt it so that its edges pass the ramps under the two board tabs.
    - Lay it flat about 1.3 mm left of its place.
@@ -221,10 +219,8 @@ The JST plugs leave through the open bottom wall.
 ## Open points
 
 - Measure the overlay plate, the panel thickness (2 mm assumed) and the component heights.
-- Tactile switch height. The button caps assume 9.5 mm tall switches. Each cap rests on the plunger, with its
-  flange behind the overlay, and stands 1.2 mm proud of the front. For other switches, change `tact_h`.
-- Encoder shaft. The knob assumes an EC11 encoder with a 20 mm D shaft (6 mm, flat 4.5 mm over 7 mm). For a
-  knurled shaft, change `enc_flat`, `enc_flat_l` or the bore.
+- Stock knob, caps and overlay. Their copies in the model come from the stock 3D model, not from measurement:
+  check the overlay thickness and that the caps sit freely in the front window.
 - Print test coupons for the 1.7 mm and 2.5 mm pilots and the M2 nut pocket.
 - Bottom-right board tab. It ends in a 1.3 mm ledge over the overlay slot, which is 0.61 mm high for a 0.56 mm
   plate. If the ledge droops in print, the overlay will not slide in: check it and file it flat.
@@ -242,8 +238,8 @@ Besides the printed parts, the FreeCAD file contains these models as reference g
 Everything else is drawn for this project:
 
 - The controller board, encoder, LEDs, LCD and jumper wires are simple stand-ins.
-- The knob, the button caps and the overlay (without its lettering) are redrawn from the outer shape of the stock
-  parts.
+- The knob, the button caps and the overlay (without its lettering) are copies of the reused stock parts, redrawn
+  from their outer shape, for the fit check only.
 - `TMC2209_Module` follows the layout of the BIGTREETECH TMC2209 V1.3: board, headers, chip, SMD parts and Vref
   trimmer. BIGTREETECH's own 3D model has no licence, so it is not included.
 

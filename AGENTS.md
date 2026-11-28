@@ -21,7 +21,7 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
 | `tools/render_story.py`, `render/` | Panterla-style renders: modes `stills`, `parts` (4:5) and `reel` (exploded turntable 9:16) from a temporary `Render` document; explode offsets in the script; re-render after model changes |
 | `README.md`, `LICENSE`, `LICENSES/` | public description; CC BY-NC-SA 4.0 for own work, third-party licence texts |
 | `export/step/zk-smc02_assembly.step` | whole visible assembly (third-party geometry inside, see LICENSE) |
-| `export/step/*.step`, `export/stl/*.stl` | `Enclosure`, `Frame`, `ClampStrip`, `Overlay`, `Knob`, `Button_CW`, `Button_RunStop`: STEP in model coordinates, STL in print orientation on Z 0; re-export after every geometry change (MeshPart LinearDeflection 0.01, Angular 0.1) |
+| `export/step/*.step`, `export/stl/*.stl` | `Enclosure`, `Frame`, `ClampStrip` (the printed parts): STEP in model coordinates, STL in print orientation on Z 0; re-export after every geometry change (MeshPart LinearDeflection 0.01, Angular 0.1) |
 | `reference/hardware/README.md` | fastener kits on hand (M2 brass, M3 nylon) with label photos |
 | `reference/parts/tact_6x6x9.5_smt_olimex_T1102D.step` | tactile switch, OLIMEX KiCAD 3D models, Apache-2.0 |
 | `reference/parts/JST_XH_S{2,4,6}B-XH-A_*_Horizontal.step` | JST XH headers, KiCad 3D library, CC-BY-SA 4.0 + library exception |
@@ -69,12 +69,12 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
   (y 0, Z -`st_z`) through a 1 mm pad (40 deg ramp) with an M2 nut pocket 4.2 x 1.7 from inside (1.1 wall left;
   wall + pad <= 2.8 so the board slides past: no M3 nut fits). Bed chamfer 0.4. Tree rebuilt 2026-11-28: no
   suppressed features, no slot pockets; geometry identical to the version before.
-- `Knob` (print bottom down): stock exterior (D13.894, 15 ribs to D14.606, top chamfer 0.38), bottom `knob_gap`
+- `Knob` (stock part, fit copy): stock exterior (D13.894, 15 ribs to D14.606, top chamfer 0.38), bottom `knob_gap`
   0.17 over `cs_front`; recess D7.6 over the EC11 bushing (+0.5), bore D6.1 to 0.3 over the shaft top, D-flat
   fill (one XZ profile `Knob_Flat_Profile`, 45 deg underside, gap = bore clearance; `knob_flat` derived) on the `Encoder` shaft flat (`enc_flat` 4.5 x `enc_flat_l` 7, assumed).
 - `Button_CW` + link `Button_CCW` (static -13.97 in Y), `Button_RunStop` (flatter dome): stock caps, flange
   8.89 x 0.76 under the overlay back (`ov_z`), stem D5.588 through the D6.35 holes (0.38 gap), bore D3.8 resting on
-  the plunger at `tact_h` 9.5 (assumed), apex Z 10.5 (1.2 proud of the front). Print flange down.
+  the plunger at `tact_h` 9.5 (assumed), apex Z 10.5 (1.2 proud of the front). Stock parts, fit copies.
 - `ClampStrip` + link `ClampStrip_L` (180 deg about Z): panel clamp strips 12 x 20 x 4.4 on the side walls,
   stepped slot (shank 2.4, head 4.4 x 2.2), front end on the panel back (`pn_t` 2 assumed, covers 0..6.9), one
   ISO 4762 M2 x 5 cap screw (to buy) into a brass M2 nut each; friction hold. Print flat, wall face down.
@@ -82,6 +82,9 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
   `neck_h`, `fl_m`, `ov_w`, `cs_clr`, `st_z`, `st_t`.
 
 ## Decisions
+
+- 2026-11-28: knob, button caps and overlay plate are reused from the stock ZK-SMC02 (not printed); `Knob`,
+  `Button_*`, `Overlay` are fit copies only, no per-part exports or part renders.
 
 - 2026-11-28: the stock ZK driver board (motor output, current trimmer, S1-S3 DIP switches) is thrown away; only
   the ZK-SMC01-V3 controller board is used.
