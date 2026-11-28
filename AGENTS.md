@@ -1,0 +1,92 @@
+# ZK-SMC02 recase for an external TMC2209
+
+Printed enclosure for the ZK-SMC02 stepper controller driving the Panterla drum motor through an external TMC2209
+STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, buttons and menu.
+
+## Environment
+
+- FreeCAD 27.1, modelling only through the fdmkit MCP tool `run(expr)` and the fdmkit skill
+  (`../fdmkit/skill/rules.md`, `../fdmkit/KNOWN_ISSUES.md`). General rules: `../AGENTS.md`.
+- Printer: Bambu A1, 0.4 nozzle, PETG. Git: branch `main`, no `origin`; no GitHub repo unless asked.
+  Committed text is English only. One working FCStd, edited in place; history in Git. `*.FCBak`, `lancedb/` ignored.
+- This is the publishable project (since 2026-11-28): commit nothing without a redistribution licence, no personal
+  paths, names or photo metadata (strip EXIF). The earlier private project with the stock STEP and its history is
+  archived in `../_archive/zk-smc02_recase-private-2026-11-28.zip`: read-only, never restore its files here.
+
+## Files
+
+| File | Holds |
+| --- | --- |
+| `zk-smc02_recase.FCStd` | the one model: board stand-ins, Bodies `Frame`, `Enclosure`, `ClampStrip`, `Overlay`, `params` |
+| `README.md` | public description: parts, print, hardware, assembly, third-party sources |
+| `reference/hardware/README.md` | fastener kits on hand (M2 brass, M3 nylon) with label photos |
+| `reference/parts/tact_6x6x9.5_smt_olimex_T1102D.step` | tactile switch, OLIMEX KiCAD 3D models, Apache-2.0 |
+| `reference/parts/JST_XH_S{2,4,6}B-XH-A_*_Horizontal.step` | JST XH headers, KiCad 3D library, CC-BY-SA 4.0 + library exception |
+
+## Knowledge base (read before electrical or layout decisions)
+
+- The owner's Panterla knowledge base (private, outside this repo; location in the agent memory, never copy): `experiments/2026-11-27-tmc2209-step-dir-board/README.md`
+  (governing article), `Manuals/motor-drivers/ZK/ZK-SMC02.pdf` (header pinout p. 5), `components/kingprint-tmc2209-v1.2.md`.
+- ElectroCookie board CAD: `../electrocookie-protoboard-cad` (Mini 38.1 x 50.8 x 1.6, M2 at 31.8 x 44.5).
+- Article facts: controller board ZK-SMC01-V3; link cable 1:1, PUL->STEP, DIR->DIR, DC+->VS, DC-->GND+EN; 24 V,
+  1/8 step. The enclosure keeps the TMC2209 Vref trimmer and a GND point reachable and 24 V parts away from that
+  opening. Still open there: VIO wire, ~100 uF on VS; each may add a part the enclosure must clear.
+
+## Verified state (2026-11-28; +Z to the user, Z 0 = controller front face, origin = its hole-pattern centre)
+
+- No stock ZK-SMC02 geometry in the model (removed 2026-11-28); its sizes live in `params` (`ov_*`, `cs_plate_t`).
+- `FrontBoard`: controller plate 68.83 x 36.16 x 1.6 (t assumed), holes 4.0 at 61.81 x 29.16 (caliper).
+  `Board_Parts`: switches (OLIMEX STEP links), `Encoder`, `LED_CW/CCW`, `LCD`, `JST_Ctrl_6P` (back, to Z -7.7);
+  positions from a rectified photo (+-0.3), heights unmeasured. Known: switch leads touch the LCD tab (0.34 mm3).
+- `TMC_Board` (`App::Part`, static Placement Z -8.2, solder face to the controller, row J and plugs down):
+  ElectroCookie Mini, `TMC2209_Module_Envelope` (box of the BTT module), JST XH 4P/2P/6P in row H (edited: rear walls cut), six jumpers. Board
+  spacing is fixed by the owner: never move the boards to suit printed parts; move `TMC_Board` if `fr_so`/`fr_t` change.
+- `Frame` (print rear face down): C-shaped plate 70.8 x 38.2 x `fr_t` 3 at Z -`case_depth` (15.86), open centre
+  (Vref, heatsink) and bottom notch `notch_l/r` for the JST plugs. Controller posts D9: bolt posts (-30.9, 14.58),
+  (30.9, -14.58) with D3.4 + counterbore 6.2 x 3.2 from the rear; pinned posts at the other diagonal taper to D5.2
+  necks (D1 and the 47 uF capacitor) with D3.6 x 1.4 pins. ElectroCookie bosses 3.06 high: M2 pilots 1.7 at
+  J1/A17, D2 pins at A1/J17. Clearances 0.3 (`JST_ZK_6P`) .. 0.5.
+- `Enclosure` (print front face down, flat bed face): flange 83.0 x 50.4 (`fl_m` 4), walls `cs_wall` 1.8 to the
+  frame rear (outside 75.0 x 42.4, `cs_clr` 0.3 to the frame). Front plate `cs_plate_t` 1.806 from `ov_back`;
+  window = overlay minus `ov_ledge` 1.0. The rigid overlay `ov_w` x `ov_h` x `ov_t` 67.06 x 31.86 x 0.56 (STEP, not
+  measured) is Body `Overlay`, redrawn without lettering (R0.381, window 31.5 x 16.26 R1.27,
+  buttons D6.35, encoder D8.89, LED windows 5.59 x 3.3; `ov_*`); it slides in from inside into the layer `ov_z`..`ov_back` behind the plate;
+  `Encl_Overlay_Stops` fills that layer along the top and right walls. Board tabs Z 0..`ov_z`: top-left one from the
+  top wall, bottom-right one from the right wall, each with a 45 deg ramp under it for the overlay
+  (`Encl_Overlay_Ramp`, `_Ramp_Y`). Tab pilots 2.5 x 3.4 for thread-forming ISO 4762 M3 x 16 screws from the frame
+  rear (through post and board, tip Z 3.34). Bottom wall open over the plugs. Side walls: M2 hole 2.4 at
+  (y 0, Z -`st_z`) through a 1 mm pad (40 deg ramp) with an M2 nut pocket 4.2 x 1.7 from inside (1.1 wall left;
+  wall + pad <= 2.8 so the board slides past: no M3 nut fits). Bed chamfer 0.4. Tree rebuilt 2026-11-28: no
+  suppressed features, no slot pockets; geometry identical to the version before.
+- `ClampStrip` + link `ClampStrip_L` (180 deg about Z): panel clamp strips 12 x 20 x 4.4 on the side walls,
+  stepped slot (shank 2.4, head 4.4 x 2.2), front end on the panel back (`pn_t` 2 assumed, covers 0..6.9), one
+  ISO 4762 M2 x 5 cap screw (to buy) into a brass M2 nut each; friction hold. Print flat, wall face down.
+- `check()`, `lint()` OK; `case()` OK on `ov_z`, `tab_r` (2026-11-28), earlier on `case_depth`, `fr_boss_d`,
+  `neck_h`, `fl_m`, `ov_w`, `cs_clr`, `st_z`, `st_t`.
+
+## Review findings (2026-11-28, not fixed: need the owner)
+
+1. Bottom-right tab: the ramp opens the M3 pilot on its -X side from Z 2.5 up (ring 74 % at Z 3.0), material over
+   the pilot 0.7; top-left tab is closed (material to Z 5.4).
+2. Both tab ramps are 45 deg from vertical (rule <= 40); about 50 and 39 mm2.
+3. Frame counterbore ceilings (6.2 over 3.4, Z -12.66) print as bridges over the hole.
+
+## Decisions
+
+- 2026-11-27: both boards on one printed frame, all supports printed; standoff kits not used. TMC parts face the
+  rear so the Vref trimmer stays reachable. Stock housing redone at about its size, frame rear flush with its rear.
+- 2026-11-28: overlay inserted from inside behind the front plate; no inserts in the tabs (they broke out); clamp
+  strips on M2 cap screws with nuts inside the walls.
+
+## Open questions
+
+0. Panel thickness (`pn_t`) and cut-out (body 75.0 x 42.4, suggest 75.6 x 43.0); real overlay size, LED height.
+1. Caliper: P1/P2 height and X/Y, capacitor height, JST height, front component heights, board thickness, heatsink.
+2. Coupons: M2 pilot 1.7, M3 pilot 2.5, M2 nut pocket 4.2, M3 cap head under the counterbore.
+3. Publication: licence, commit author identity, exports (STEP / STL / 3MF), where to publish.
+
+## Starting a session
+
+1. Read this file, the governing article and `../fdmkit/KNOWN_ISSUES.md`.
+2. Answers go under Decisions, sizes into `params`, then native PartDesign. After each change: `check()`, save, commit.
+3. Keep this file near 70 lines; replace outdated lines in "Verified state" instead of appending.
