@@ -59,8 +59,8 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
   `fb_pilot_d` 2.5 to Z -9.0 for ISO 4762 M3 x `fb_scr_l` 8 from the board front (head Z 0..3, 6.4 engaged);
   TR/BL necks D5.2 (D1, 47 uF capacitor) with a 1.8 taper and D3.6 x 1.4 pins. ElectroCookie bosses 3.06 high:
   D6 with through M2 pilots 1.7 at J1/A17 (kit pan-head M2 x 5, ISO 7045, from the protoboard front, 3.4 engaged),
-  D3.2 with D2 pins at A1/J17. Frame-to-enclosure: four radial pan-head ISO 7045 M2 x 5 screws (M2 kit) through the
-  walls into the corner blocks (heads 1.57 proud: outline with heads 78.1 x 48.1), axis `fs_z` 3.5 from the rear, teardrop pilots 1.7 x `fs_pilot_l` 4 (`td_angle`
+  D3.2 with D2 pins at A1/J17. Frame-to-enclosure: four radial ISO 4762 M2 x 5 cap screws (to buy, as on the clamp strips)
+  through the walls into the corner blocks (heads 2.0 proud: outline with heads 79 x 49), axis `fs_z` 3.5 from the rear, teardrop pilots 1.7 x `fs_pilot_l` 4 (`td_angle`
   80, tip +Z): top at TR, left at TL, bottom at BL, right at BR (y +-14.58, clear of the clamp strips); 2.9 engaged.
   Bed chamfer `cs_bed_ch`; no overhangs above it.
 - `Enclosure` (print front face down, flat bed face): body `body_w` x `body_h` 75 x 45 outside
@@ -101,8 +101,8 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
   four radial M2 screws, one per side, hold the frame in the walls. Licence CC BY-NC-SA 4.0 (non-commercial); exports STEP + STL of the printed parts only.
 - 2026-11-28: owner: no standard bezel for now; body 75 x 45, flange 83 x 53, so no connector passes the body
   outline. Nearest IEC 61554 size that fits the board: 1/8 DIN 96 x 48 (cut-out 92 x 45), a possible later adapter.
-- 2026-11-28: owner: frame screws pan head (kit) instead of countersunk; their heads stand proud, so the body goes
-  into the panel first, the frame with both boards from behind.
+- 2026-11-28: owner: frame screws ISO 4762 M2 x 5 cap screws (hex socket, as on the clamp strips) instead of
+  countersunk; their heads stand proud, so the body goes into the panel first, the frame with both boards from behind.
 
 ## Open questions
 
