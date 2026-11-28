@@ -40,7 +40,8 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
   `Board_Parts`: switches (OLIMEX STEP links), `Encoder`, `LED_CW/CCW`, `LCD`, `JST_Ctrl_6P` (back, to Z -7.7);
   positions from a rectified photo (+-0.3), heights unmeasured. Known: switch leads touch the LCD tab (0.34 mm3).
 - `TMC_Board` (`App::Part`, static Placement Z -8.2, solder face to the controller, row J and plugs down):
-  ElectroCookie Mini, `TMC2209_Module_Envelope` (box of the BTT module; PCB rear face Z -13.94, pins to -14.94),
+  ElectroCookie Mini, `TMC2209_Module` (Name `TMC2209_Module_Envelope`: StepStick PCB Z -13.94..-12.34, two headers to
+  the ElectroCookie, 16 pins -14.94..-4.8 through its holes; no clash on the board),
   `TMC2209_Thermal_Pad` 2 + `TMC2209_Heatsink` 10 x 10 x 10 centred on the module PCB (owner photos IMG_9685-87,
   Part boxes, `hs_*`; to Z -25.94, 10 out of the frame rear, 1.0 to the pins, 7.4 to the frame), JST XH 4P/2P/6P in row H (edited: rear walls cut), six jumpers. Board
   spacing is fixed by the owner: never move the boards to suit printed parts; move `TMC_Board` if `fr_so`/`fr_t` change.
@@ -64,7 +65,7 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
   suppressed features, no slot pockets; geometry identical to the version before.
 - `Knob` (print bottom down): stock exterior (D13.894, 15 ribs to D14.606, top chamfer 0.38), bottom `knob_gap`
   0.17 over `cs_front`; recess D7.6 over the EC11 bushing (+0.5), bore D6.1 to 0.3 over the shaft top, D-flat
-  fill (gap 0.05, 45 deg chamfer underneath) on the `Encoder` shaft flat (`enc_flat` 4.5 x `enc_flat_l` 7, assumed).
+  fill (one XZ profile `Knob_Flat_Profile`, 45 deg underside, gap = bore clearance; `knob_flat` derived) on the `Encoder` shaft flat (`enc_flat` 4.5 x `enc_flat_l` 7, assumed).
 - `Button_CW` + link `Button_CCW` (static -13.97 in Y), `Button_RunStop` (flatter dome): stock caps, flange
   8.89 x 0.76 under the overlay back (`ov_z`), stem D5.588 through the D6.35 holes (0.38 gap), bore D3.8 resting on
   the plunger at `tact_h` 9.5 (assumed), apex Z 10.5 (1.2 proud of the front). Print flange down.
@@ -84,6 +85,7 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
 
 ## Open questions
 
+0. Bottom-right tab: 1.3 ledge over the 0.61 overlay slot, watch for droop on the first print.
 0. Panel thickness (`pn_t`) and cut-out (body 75.0 x 42.4, suggest 75.6 x 43.0); real overlay size, LED height.
 1. Caliper: tact switch height (`tact_h`), encoder shaft type and bushing height, P1/P2 height and X/Y, capacitor height, JST height, front component heights, board thickness, heatsink.
 2. Coupons: M2 pilot 1.7, M3 pilot 2.5, M2 nut pocket 4.2, M3 cap head under the counterbore.

@@ -70,6 +70,8 @@ leave through the open bottom wall.
 - The knob assumes an EC11 encoder with a 20 mm D shaft (6 mm, flat 4.5 mm over 7 mm). Change `enc_flat`,
   `enc_flat_l` or the bore for a knurled shaft.
 - Print test coupons for the 1.7 mm and 2.5 mm pilots and the M2 nut pocket.
+- The bottom-right board tab ends in a 1.3 mm ledge over the overlay slot (0.61 mm high for a 0.56 mm plate). If
+  it droops in print, the overlay will not slide in: check it and file it flat.
 
 ## Third-party models
 
@@ -82,8 +84,8 @@ Besides the printed parts, the FreeCAD file contains these models as reference g
 | ElectroCookie Mini protoboard | `electrocookie-protoboard-cad` | see that project |
 
 The controller board, encoder, LEDs, LCD and jumper wires are simple stand-ins drawn for this project. The knob
-and the button caps are redrawn from the outer shape of the stock parts. `TMC2209_Module_Envelope` is a plain box in place of the BIGTREETECH TMC2209 stepstick,
-whose source model cannot be redistributed. The Body `Overlay` is the stock ZK-SMC02 overlay plate, redrawn without
+and the button caps are redrawn from the outer shape of the stock parts. `TMC2209_Module` is a simple stand-in (StepStick board, header strips and pins)
+for the BIGTREETECH TMC2209 module, whose source model cannot be redistributed. The Body `Overlay` is the stock ZK-SMC02 overlay plate, redrawn without
 its lettering: it has the window, button, encoder and LED openings.
 
 ## Licence
