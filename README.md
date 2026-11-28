@@ -240,7 +240,6 @@ Everything else is our own work:
 - The ElectroCookie Mini protoboard comes from our
   [electrocookie-protoboard-cad](https://github.com/sasha-nordiclab/electrocookie-protoboard-cad) project (STEP, STL and parametric FreeCAD source of five ElectroCookie boards,
   CC0).
-
 - The controller board, encoder, LEDs, LCD and jumper wires are simple stand-ins.
 - The knob, the button caps and the overlay (without its lettering) are copies of the reused stock parts, redrawn
   from their outer shape, for the fit check only.
