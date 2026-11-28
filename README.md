@@ -1,0 +1,76 @@
+# ZK-SMC02 recase for an external TMC2209
+
+A 3D-printed housing for the ZK-SMC02 stepper motor controller (controller board silkscreened ZK-SMC01-V3). In
+this build the controller drives an external TMC2209 STEP/DIR driver instead of its own output stage. The front
+panel stays as it is: display, encoder, CW / CCW / RUN-STOP buttons and the two LEDs. The driver sits on an
+ElectroCookie 1/4-size protoboard behind the controller.
+
+Modelled in FreeCAD 27.1 (PartDesign). All sizes are in the `params` spreadsheet.
+
+**Status: not printed yet.** Several sizes come from photos and from the vendor STEP and have not been measured.
+See [Open points](#open-points).
+
+## Printed parts
+
+| Part | Body | Qty | Print orientation |
+| --- | --- | --- | --- |
+| Enclosure: front plate, flange and walls | `Enclosure` | 1 | front face on the bed |
+| Frame: carries both boards | `Frame` | 1 | rear face on the bed |
+| Clamp strip: holds the housing in a panel cut-out | `ClampStrip` | 2 | flat, wall face on the bed |
+
+- Material: PETG. Bambu A1, 0.4 mm nozzle, 0.2 mm layers, 0.6 mm lines, 3 walls.
+- No supports. The bed edges have a 0.4 mm chamfer.
+- The enclosure outside is 75.0 x 42.4 mm, with an 83.0 x 50.4 mm flange. Depth behind the panel is 15.86 mm plus
+  the flange.
+
+## Hardware
+
+| Item | Qty | Where |
+| --- | --- | --- |
+| ISO 4762 M3 x 16 socket head cap screw | 2 | From the frame rear, through the frame posts and the controller board, into the enclosure tabs (thread-forming in 2.5 mm pilots) |
+| M2 x 5 pan head screw | 2 | ElectroCookie board to the frame bosses (1.7 mm pilots) |
+| ISO 4762 M2 x 5 socket head cap screw | 2 | Clamp strips to the side walls |
+| ISO 4032 M2 hex nut | 2 | In the pockets inside the side walls |
+| Overlay plate: the stock one, or Body `Overlay` (0.56 mm sheet) | 1 | Slides in from inside, behind the front plate |
+
+## Assembly
+
+1. Slide the overlay plate in from inside. It goes under the two board tabs, using the ramps beneath them. It rests
+   against the stops along the top and right walls.
+2. Put the controller board face down into the enclosure. Its two free holes sit on the tab pilots.
+3. Screw the ElectroCookie board, solder side towards the controller, onto the frame bosses. Use two M2 screws.
+   The pins locate the other two corners.
+4. Put the frame on the controller board. Its pins go into the board holes at the other diagonal. Then fit the
+   two M3 x 16 screws from the rear.
+5. Push the housing into the panel cut-out from the front, with the nuts already in their wall pockets. Slide the
+   clamp strips against the panel back and tighten the M2 screws.
+
+The open frame centre leaves the TMC2209 Vref trimmer and a GND point reachable from the rear. The JST plugs
+leave through the open bottom wall.
+
+## Open points
+
+- Measure the overlay plate, the panel thickness (2 mm assumed) and the component heights.
+- Print test coupons for the 1.7 mm and 2.5 mm pilots and the M2 nut pocket.
+- Known issues in the current model:
+  - The ramp under the bottom-right tab cuts into the side of the M3 pilot near its end.
+  - Both tab ramps are 45 deg, which is over the 40 deg overhang limit.
+  - The frame counterbore ceilings print as bridges.
+
+## Third-party models
+
+Besides the printed parts, the FreeCAD file contains these models as reference geometry, to check clearances:
+
+| Model | Source | Licence |
+| --- | --- | --- |
+| Tactile switch 6 x 6 x 9.5 SMT | OLIMEX, `KiCAD_Footprints/OLIMEX_3Dmodels` | Apache-2.0 |
+| JST XH S2B/S4B/S6B-XH-A horizontal (rear side walls cut off) | KiCad 3D library, `Connector_JST.3dshapes` | CC-BY-SA 4.0 with the KiCad library exception |
+| ElectroCookie Mini protoboard | `electrocookie-protoboard-cad` | see that project |
+
+The controller board, encoder, LEDs, LCD and jumper wires are simple stand-ins drawn for this project. `TMC2209_Module_Envelope` is a plain box in place of the BIGTREETECH TMC2209 stepstick,
+whose source model cannot be redistributed. The Body `Overlay` is the stock ZK-SMC02 overlay plate, redrawn without
+its lettering: it has the window, button, encoder and LED openings.
+
+## Licence
+
+Not chosen yet.
