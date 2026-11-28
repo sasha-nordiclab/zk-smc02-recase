@@ -43,8 +43,8 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
 - `TMC_Board` (`App::Part`, static Placement Z -8.2, solder face to the controller, row J and plugs down):
   ElectroCookie Mini, `TMC2209_Module` (`App::Part`, own drawing of the BTT V1.3 after its official STEP
   `reference/local-only/BTT_TMC2209_V1.3.step`, git-ignored, no licence: local use only; map x_w = -1.27 - y_btt,
-  y_w = 7.62 - x_btt, z_w = -14.10 - z_btt): PCB 1.76 Z -14.10..-12.34 with 19 holes, 19 headers + pins
-  (DIAG/INDEX/VREF end on the protoboard face), QFN 5 x 5 x 0.76 and SMD parts below, Vref trimmer 4.11 x 3.3 x 1.45
+  y_w = 7.62 - x_btt, z_w = -14.10 - z_btt): PCB 1.76 Z -14.10..-12.34 with 19 holes, 17 headers + pins
+  (owner removed the DIAG and VREF headers; INDEX ends on the protoboard face), QFN 5 x 5 x 0.76 and SMD parts below, Vref trimmer 4.11 x 3.3 x 1.45
   0.26 from the VM/EN edge (-X; VM row at -Y) at (-19.68, -2.51). `TMC2209_Thermal_Pad` 2 (`hs_w`, `hs_pad_t`) +
   finned `TMC2209_Heatsink` 10 x 10 x 10 on the cooling pad 8.81 x 10.19 (BIQU manual) at (-10.8, -0.2), to Z -26.10;
   JST XH 4P/2P/6P in row H (edited: rear walls cut), six jumpers. Board
