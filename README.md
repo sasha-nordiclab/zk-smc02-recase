@@ -17,9 +17,17 @@ See [Open points](#open-points).
 | Enclosure: front plate, flange and walls | `Enclosure` | 1 | front face on the bed |
 | Frame: carries both boards | `Frame` | 1 | rear face on the bed |
 | Clamp strip: holds the housing in a panel cut-out | `ClampStrip` | 2 | flat, wall face on the bed |
+| Overlay plate, if the stock one is missing (0.56 mm sheet) | `Overlay` | 1 | flat |
+
+Ready-made files are in `export/`. `export/step/` holds one STEP per part, in model coordinates, so the parts fit
+together as assembled. `export/stl/` holds one STL per part, already turned to its print orientation and standing
+on Z 0.
 
 - Material: PETG. Bambu A1, 0.4 mm nozzle, 0.2 mm layers, 0.6 mm lines, 3 walls.
 - No supports. The bed edges have a 0.4 mm chamfer.
+- The ramps under the two board tabs overhang 45 deg; that prints fine in PETG.
+- The frame counterbores open on the bed. Their ceilings use two 0.2 mm bridging steps, so the bridges are
+  anchored and the screw hole stays open.
 - The enclosure outside is 75.0 x 42.4 mm, with an 83.0 x 50.4 mm flange. Depth behind the panel is 15.86 mm plus
   the flange.
 
@@ -35,8 +43,9 @@ See [Open points](#open-points).
 
 ## Assembly
 
-1. Slide the overlay plate in from inside. It goes under the two board tabs, using the ramps beneath them. It rests
-   against the stops along the top and right walls.
+1. Put the overlay plate in from inside, tilted, with its edges past the ramps under the two board tabs. Lay it
+   flat about 1.3 mm left of its place, then slide it right against the stops along the top and right walls. The
+   bottom-right tab then holds it from behind.
 2. Put the controller board face down into the enclosure. Its two free holes sit on the tab pilots.
 3. Screw the ElectroCookie board, solder side towards the controller, onto the frame bosses. Use two M2 screws.
    The pins locate the other two corners.
@@ -52,10 +61,6 @@ leave through the open bottom wall.
 
 - Measure the overlay plate, the panel thickness (2 mm assumed) and the component heights.
 - Print test coupons for the 1.7 mm and 2.5 mm pilots and the M2 nut pocket.
-- Known issues in the current model:
-  - The ramp under the bottom-right tab cuts into the side of the M3 pilot near its end.
-  - Both tab ramps are 45 deg, which is over the 40 deg overhang limit.
-  - The frame counterbore ceilings print as bridges.
 
 ## Third-party models
 
@@ -73,4 +78,7 @@ its lettering: it has the window, button, encoder and LED openings.
 
 ## Licence
 
-Not chosen yet.
+The model, the exports and the documentation are licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). You may share and adapt them for
+non-commercial use, with credit and under the same licence. The third-party part models in `reference/parts/` keep
+their own licences, listed above. See [LICENSE](LICENSE) and `LICENSES/`.
