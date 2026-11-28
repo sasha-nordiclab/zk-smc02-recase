@@ -19,8 +19,9 @@ Third-party files keep their own licences:
 - The ElectroCookie Mini protoboard geometry in the FreeCAD model comes from electrocookie-protoboard-cad,
   which is CC0 1.0 (public domain).
 
-The FreeCAD model uses the switch and connector geometry only to check clearances. The exported STEP and STL
-files contain only the parts printed for this project.
+The FreeCAD model uses the switch and connector geometry only to check clearances. The per-part STEP and STL
+files in export/ contain only the parts printed for this project. export/step/zk-smc02_assembly.step is the whole
+assembly and includes the switch, connector and protoboard geometry listed above, under their own licences.
 
 =======================================================================
 

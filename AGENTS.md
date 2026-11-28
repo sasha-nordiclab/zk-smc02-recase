@@ -18,7 +18,9 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
 | File | Holds |
 | --- | --- |
 | `zk-smc02_recase.FCStd` | the one model: board stand-ins, Bodies `Frame`, `Enclosure`, `ClampStrip`, `Overlay`, `params` |
+| `tools/render_story.py`, `render/` | Panterla-style renders: modes `stills`, `parts` (4:5) and `reel` (exploded turntable 9:16) from a temporary `Render` document; explode offsets in the script; re-render after model changes |
 | `README.md`, `LICENSE`, `LICENSES/` | public description; CC BY-NC-SA 4.0 for own work, third-party licence texts |
+| `export/step/zk-smc02_assembly.step` | whole visible assembly (third-party geometry inside, see LICENSE) |
 | `export/step/*.step`, `export/stl/*.stl` | `Enclosure`, `Frame`, `ClampStrip`, `Overlay`, `Knob`, `Button_CW`, `Button_RunStop`: STEP in model coordinates, STL in print orientation on Z 0; re-export after every geometry change (MeshPart LinearDeflection 0.01, Angular 0.1) |
 | `reference/hardware/README.md` | fastener kits on hand (M2 brass, M3 nylon) with label photos |
 | `reference/parts/tact_6x6x9.5_smt_olimex_T1102D.step` | tactile switch, OLIMEX KiCAD 3D models, Apache-2.0 |

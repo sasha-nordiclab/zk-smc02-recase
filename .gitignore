@@ -3,3 +3,4 @@
 .DS_Store
 lancedb/
 reference/local-only/
+__pycache__/

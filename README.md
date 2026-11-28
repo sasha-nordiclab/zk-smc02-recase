@@ -7,6 +7,13 @@ ElectroCookie 1/4-size protoboard behind the controller.
 
 Modelled in FreeCAD 27.1 (PartDesign). All sizes are in the `params` spreadsheet.
 
+| Assembled | Exploded | Rear |
+| --- | --- | --- |
+| ![Assembled, front](render/zk-smc02_assembled_front.png) | ![Exploded view](render/zk-smc02_exploded.png) | ![Assembled, rear](render/zk-smc02_assembled_rear.png) |
+
+Exploded turntable video: [render/zk-smc02_exploded_reel.mp4](render/zk-smc02_exploded_reel.mp4). One still per printed
+part is in `render/parts/`.
+
 **Status: not printed yet.** Several sizes come from photos and from the vendor STEP and have not been measured.
 See [Open points](#open-points).
 
@@ -24,7 +31,7 @@ See [Open points](#open-points).
 
 Ready-made files are in `export/`. `export/step/` holds one STEP per part, in model coordinates, so the parts fit
 together as assembled. `export/stl/` holds one STL per part, already turned to its print orientation and standing
-on Z 0.
+on Z 0. `export/step/zk-smc02_assembly.step` is the whole assembly, with the boards and the bought parts.
 
 - Material: PETG. Bambu A1, 0.4 mm nozzle, 0.2 mm layers, 0.6 mm lines, 3 walls.
 - No supports. The bed edges have a 0.4 mm chamfer.
@@ -87,6 +94,12 @@ The controller board, encoder, LEDs, LCD and jumper wires are simple stand-ins d
 and the button caps are redrawn from the outer shape of the stock parts. `TMC2209_Module` is a simple stand-in drawn for this project (StepStick board, headers, pins, chip, trimmer)
 for the BIGTREETECH TMC2209 module, whose source model cannot be redistributed. The Body `Overlay` is the stock ZK-SMC02 overlay plate, redrawn without
 its lettering: it has the window, button, encoder and LED openings.
+
+## Rendering
+
+`tools/render_story.py` renders the stills and the exploded reel from the open FreeCAD document over the
+freecad-mcp RPC (`python3 tools/render_story.py stills render`, `parts render/parts`, `reel render/zk-smc02_exploded_reel.mp4`). It copies
+the visible parts into a temporary document, so the model is not changed.
 
 ## Licence
 
