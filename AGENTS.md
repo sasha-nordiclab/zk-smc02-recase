@@ -60,7 +60,7 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
   J1/A17, D2 pins at A1/J17. Counterbore ceilings: sacrificial layer `cb_sac_t` 0.2 over the bolt hole (`Frame_Sacrificial_Layer`, owner). Clearances 0.3 (`JST_ZK_6P`) .. 0.5.
 - `Enclosure` (print front face down, flat bed face): flange 83.0 x 50.4 (`fl_m` 4), walls `cs_wall` 1.8 to the
   frame rear (outside 75.0 x 42.4, `cs_clr` 0.3 to the frame). Front plate `cs_plate_t` 1.806 from `ov_back`;
-  window = overlay minus `ov_ledge` 1.0. The rigid overlay `ov_w` x `ov_h` x `ov_t` 68.7 x 35.8 (measured) x 0.56,
+  window = overlay minus `ov_ledge` 3.0 (62.7 x 29.8; hides the overlay edge notches, owner). The rigid overlay `ov_w` x `ov_h` x `ov_t` 68.7 x 35.8 (measured) x 0.56,
   placed centred on the origin (hole offsets not measured), is Body `Overlay`, redrawn without lettering (R0.381, window 31.5 x 16.26 R1.27,
   buttons D6.35, encoder D8.89, LED windows 5.59 x 3.3; `ov_*`); it slides in from inside into the layer `ov_z`..`ov_back` behind the plate;
   `Encl_Overlay_Stops` fills that layer along the top and right walls. Board tabs Z 0..`ov_z`: both from the top
