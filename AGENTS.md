@@ -7,7 +7,7 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
 
 - FreeCAD 27.1, modelling only through the fdmkit MCP tool `run(expr)` and the fdmkit skill
   (`../fdmkit/skill/rules.md`, `../fdmkit/KNOWN_ISSUES.md`). General rules: `../AGENTS.md`.
-- Printer: Bambu A1, 0.4 nozzle, PETG. Git: branch `main`, no `origin`; no GitHub repo unless asked.
+- Printer: Bambu A1, 0.4 nozzle, PETG. Git: branch `main`, `origin` = github.com/sasha-nordiclab/zk-smc02-recase (public, since 2026-11-28); push after each commit.
   Committed text is English only. One working FCStd, edited in place; history in Git. `*.FCBak`, `lancedb/` ignored.
 - This is the publishable project (since 2026-11-28): commit nothing without a redistribution licence, no personal
   paths, names or photo metadata (strip EXIF). The earlier private project with the stock STEP and its history is
@@ -98,7 +98,6 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
 0. Panel thickness (`pn_t`) and cut-out (body 75.0 x 42.4, suggest 75.6 x 43.0); real overlay size, LED height.
 1. Caliper: tact switch height (`tact_h`), encoder shaft type and bushing height, P1/P2 height and X/Y, capacitor height, JST height, front component heights, board thickness, heatsink.
 2. Coupons: M2 pilot 1.7, M3 pilot 2.5, M2 nut pocket 4.2, M3 cap head under the counterbore.
-3. Publication: commit author / licensor name (now `sasha_nordiclab`), where to publish.
 
 ## Starting a session
 
