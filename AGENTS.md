@@ -58,9 +58,10 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
   12 kit nylon screw, tip Z 3.0, M3 nut `fb_nut_t` 2.4 on the board front where the tabs were); pinned posts TR, BL
   with D5.2 necks (D1, 47 uF capacitor) and D3.6 x 1.4 pins. ElectroCookie bosses 3.06 high: M2 pilots 1.7 at J1/A17,
   D2 pins at A1/J17. Sacrificial layer `cb_sac_t` 0.2 at the counterbore ceilings (owner). Frame-to-enclosure: four
-  radial M2 x 5 kit screws through the walls into `fs_lug` 5 lugs (Z -15.86..-9.86, axis `fs_z` 3 from the rear,
-  pilots 1.7 x `fs_pilot_l` 4): top at TR post (x 30.9), right at y -`fs_side_y` 8.8 (clear of the clamp strip),
-  bottom and left by polar 180 deg; 2.9 thread engagement. Clearances 0.3 (`JST_ZK_6P`) .. 0.5.
+  radial countersunk ISO 7046 M2 x 5 screws (to buy; kit pan heads cannot hide) flush in the walls, into `fs_lug` 5
+  lugs `fs_lug_h` 3 high (top Z -9.86, under the TR/BL neck zone), axis `fs_z` 3.5 from the rear, pilots 1.7 x
+  `fs_pilot_l` 4: top at TR post (x 30.9), right at y -`fs_side_y` 8.8 (clear of the clamp strip), bottom and left by
+  polar 180 deg; 2.9 thread engagement. Clearances 0.3 (`JST_ZK_6P`) .. 0.5.
 - `Enclosure` (print front face down, flat bed face): flange 83.0 x 50.4 (`fl_m` 4), walls `cs_wall` 1.8 to the
   frame rear (outside 75.0 x 42.4, `cs_clr` 0.3 to the frame, cavity corners `cs_r_in` 1.5). Front plate
   `cs_plate_t` 1.806 from `ov_back`; window = overlay minus `ov_ledge` 3.0 (62.7 x 29.8; hides the overlay edge
@@ -68,8 +69,8 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
   (hole offsets not measured), is Body `Overlay`, redrawn without lettering (window 31.5 x 16.26 R1.27, buttons
   D6.35, encoder D8.89, LED windows 5.59 x 3.3; `ov_*`); it drops in from the rear into the free layer
   `ov_z`..`ov_back` behind the plate, held by the plate and the cap flanges, located by the cap stems. No tabs,
-  ramps or stops. Wall holes 2.4 for the four frame screws (`Encl_Frame_Screw_*`, heads outside: fit them after the
-  body is through the panel). Bottom wall open over the plugs. Side walls: M2 hole 2.4 at (y 0, Z -`st_z`) through a
+  ramps or stops. Wall holes 2.4 + 90 deg countersink `fs_csk_d` 4.2 for the four frame screws (`Encl_Frame_Screw_*`
+  Holes, sketch 1 mm outside; countersink edge 1.4 from the wall rear edge, below the 3 mm rule: wall is only 1.8). Bottom wall open over the plugs. Side walls: M2 hole 2.4 at (y 0, Z -`st_z`) through a
   1 mm pad (40 deg ramp) with an M2 nut pocket 4.2 x 1.7 from inside (1.1 wall left). Bed chamfer 0.4.
 - `Knob` (stock part, fit copy): stock exterior (D13.894, 15 ribs to D14.606, top chamfer 0.38), bottom `knob_gap`
   0.17 over `cs_front`; recess D7.6 over the EC11 bushing (+0.5), bore D6.1 to 0.3 over the shaft top, D-flat
@@ -80,7 +81,7 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
 - `ClampStrip` + link `ClampStrip_L` (180 deg about Z): panel clamp strips 12 x 20 x 4.4 on the side walls,
   stepped slot (shank 2.4, head 4.4 x 2.2), front end on the panel back (`pn_t` 2 assumed, covers 0..6.9), one
   ISO 4762 M2 x 5 cap screw (to buy) into a brass M2 nut each; friction hold. Print flat, wall face down.
-- `check()` (12 bodies, 12 fasteners), `lint()` OK; `case()` OK on `fs_z`, `fs_side_y`, `fb_scr_l`, `case_depth`,
+- `check()` (12 bodies, 12 fasteners), `lint()` OK; `case()` OK on `fs_z`, `fs_csk_d`, `fs_side_y`, `fb_scr_l`, `case_depth`,
   `ov_h`, `fr_corner_r` (2026-11-28), earlier on `ov_z`, `ov_w`, `fr_cb_d`, `fr_bolt_d`, `fr_boss_d`, `neck_h`, `fl_m`, `cs_clr`, `st_z`, `st_t`.
 
 ## Decisions
