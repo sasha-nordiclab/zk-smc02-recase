@@ -46,7 +46,7 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
   (Vref, heatsink) and bottom notch `notch_l/r` for the JST plugs. Controller posts D9: bolt posts (-30.9, 14.58),
   (30.9, -14.58) with D3.4 + counterbore 6.2 x 3.2 from the rear; pinned posts at the other diagonal taper to D5.2
   necks (D1 and the 47 uF capacitor) with D3.6 x 1.4 pins. ElectroCookie bosses 3.06 high: M2 pilots 1.7 at
-  J1/A17, D2 pins at A1/J17. Counterbore ceilings: two bridging steps of `cb_bridge_l` 0.2 (slot, then square). Clearances 0.3 (`JST_ZK_6P`) .. 0.5.
+  J1/A17, D2 pins at A1/J17. Counterbore ceilings: sacrificial layer `cb_sac_t` 0.2 over the bolt hole (`Frame_Sacrificial_Layer`, owner). Clearances 0.3 (`JST_ZK_6P`) .. 0.5.
 - `Enclosure` (print front face down, flat bed face): flange 83.0 x 50.4 (`fl_m` 4), walls `cs_wall` 1.8 to the
   frame rear (outside 75.0 x 42.4, `cs_clr` 0.3 to the frame). Front plate `cs_plate_t` 1.806 from `ov_back`;
   window = overlay minus `ov_ledge` 1.0. The rigid overlay `ov_w` x `ov_h` x `ov_t` 67.06 x 31.86 x 0.56 (STEP, not

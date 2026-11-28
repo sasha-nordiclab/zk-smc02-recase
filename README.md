@@ -29,8 +29,8 @@ on Z 0.
 - Material: PETG. Bambu A1, 0.4 mm nozzle, 0.2 mm layers, 0.6 mm lines, 3 walls.
 - No supports. The bed edges have a 0.4 mm chamfer.
 - The ramps under the two board tabs overhang 45 deg; that prints fine in PETG.
-- The frame counterbores open on the bed. Their ceilings use two 0.2 mm bridging steps, so the bridges are
-  anchored and the screw hole stays open.
+- The frame counterbores open on the bed. A 0.2 mm sacrificial layer closes each 3.4 mm screw hole at the
+  counterbore ceiling, so the ceiling prints as one plain bridge. Push the screw or a 3.4 mm drill through it.
 - The enclosure outside is 75.0 x 42.4 mm, with an 83.0 x 50.4 mm flange. Depth behind the panel is 15.86 mm plus
   the flange.
 
