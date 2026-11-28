@@ -52,18 +52,17 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
   finned `TMC2209_Heatsink` 10 x 10 x 10 on the cooling pad 8.81 x 10.19 (BIQU manual) at (-10.8, -0.2), to Z -26.10;
   JST XH 4P/2P/6P in row H (edited: rear walls cut), six jumpers. Board
   spacing is fixed by the owner: never move the boards to suit printed parts; move `TMC_Board` if `fr_so`/`fr_t` change.
-- `Frame` (print rear face down): C-shaped plate 70.8 x 38.2 x `fr_t` 3 at Z -`case_depth` (15.86), open centre
-  (Vref, heatsink) and bottom notch `notch_l/r` for the JST plugs; corners `fr_corner_r` 1.2. Controller posts D9:
-  screw posts TL (-30.9, 14.58) and BR with pilots `fb_pilot_d` 2.5 from the board seat (Z -1.6) down to Z -9.0 for
-  thread-forming ISO 4762 M3 x `fb_scr_l` 8 screws from the board front (head Z 0..3, 6.4 engaged); pinned posts TR, BL
-  with D5.2 necks (D1, 47 uF capacitor) and D3.6 x 1.4 pins. ElectroCookie bosses 3.06 high: M2 pilots 1.7 at J1/A17 (kit pan-head M2 x 5, ISO 7045, from the protoboard
-  front, 3.4 engaged),
-  D2 pins at A1/J17. Frame-to-enclosure: four
-  radial countersunk ISO 7046 M2 x 5 screws (to buy; kit pan heads cannot hide) flush in the walls, into `fs_lug` 5
-  lugs `fs_lug_h` 3 high (top Z -9.86, under the TR/BL neck zone), axis `fs_z` 3.5 from the rear, pilots 1.7 x
-  `fs_pilot_l` 4: top at TR post (x 30.9), right at y -`fs_side_y` 8.8 (clear of the clamp strip), bottom and left by
-  polar 180 deg; 2.9 thread engagement; pilots are FusedFilamentDesign teardrops (`td_angle` 80, tip +Z). Bed
-  chamfer `cs_bed_ch` on all rear-face edges. No overhangs above the bed chamfer. Clearances 0.3 (`JST_ZK_6P`) .. 0.5.
+- `Frame` (print rear face down; rebuilt 2026-11-28 point-symmetric: plate + TL/TR half + one 180 deg polar): C-shaped
+  plate 70.8 x 38.2 x `fr_t` 3 at Z -`case_depth` (15.86), open centre (Vref, heatsink), bottom notch `notch_l/r`
+  for the JST plugs, corners `fr_corner_r` 1.2. Corner blocks `fr_blk` 9 x 9 centred on the board holes, `fr_so` -
+  `neck_h` high (top Z -9.6). On them: TL/BR posts `fr_boss_d` 8.4 to the board seat (Z -1.6) with pilots
+  `fb_pilot_d` 2.5 to Z -9.0 for ISO 4762 M3 x `fb_scr_l` 8 from the board front (head Z 0..3, 6.4 engaged);
+  TR/BL necks D5.2 (D1, 47 uF capacitor) with a 1.8 taper and D3.6 x 1.4 pins. ElectroCookie bosses 3.06 high:
+  D6 with through M2 pilots 1.7 at J1/A17 (kit pan-head M2 x 5, ISO 7045, from the protoboard front, 3.4 engaged),
+  D3.2 with D2 pins at A1/J17. Frame-to-enclosure: four radial countersunk ISO 7046 M2 x 5 screws (to buy) flush in
+  the walls into the corner blocks, axis `fs_z` 3.5 from the rear, teardrop pilots 1.7 x `fs_pilot_l` 4 (`td_angle`
+  80, tip +Z): top at TR, left at TL, bottom at BL, right at BR (y +-14.58, clear of the clamp strips); 2.9 engaged.
+  Bed chamfer `cs_bed_ch`; no overhangs above it.
 - `Enclosure` (print front face down, flat bed face): flange 83.0 x 50.4 (`fl_m` 4), walls `cs_wall` 1.8 to the
   frame rear (outside 75.0 x 42.4, `cs_clr` 0.3 to the frame, cavity corners `cs_r_in` 1.5). Front plate
   `cs_plate_t` 1.806 from `ov_back`; window = overlay minus `ov_ledge` 3.0 (62.7 x 29.8; hides the overlay edge
