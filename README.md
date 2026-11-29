@@ -195,6 +195,10 @@ Print settings:
 The housing is 79 x 49 mm outside, with a 90 x 60 mm flange, for an 80 x 50 mm panel cut-out. It reaches
 23.4 mm behind the panel front face, 33.6 mm with the heatsink.
 
+To cut the panel by hand, print [docs/panel-cutout-template.pdf](docs/panel-cutout-template.pdf) at 100 % (actual
+size) and follow the steps on the sheet: four 8 mm corner holes, then saw and file to the line. The SVG next to it
+is the same sheet as a vector file.
+
 ## Hardware
 
 | Item | Qty | Where |

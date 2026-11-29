@@ -22,6 +22,7 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
 | `README.md`, `LICENSE`, `LICENSES/` | public description; CC BY-NC-SA 4.0 for own work, third-party licence texts |
 | `export/step/zk-smc02_assembly.step` | whole visible assembly (third-party geometry inside, see LICENSE) |
 | `export/step/*.step`, `export/stl/*.stl` | `Enclosure`, `Frame`, `ClampStrip` (the printed parts): STEP in model coordinates, STL in print orientation on Z 0; re-export after every geometry change (MeshPart LinearDeflection 0.01, Angular 0.1) |
+| `docs/panel-cutout-template.pdf`, `.svg` | A4 1:1 panel cut-out template, page `PanelTemplate`; SVG by `exportPageAsSvg`, PDF by `rsvg-convert`; notes are static text: re-export and re-read after cut-out or flange changes |
 | `docs/driver-board.md`, `docs/wiring-diagram.png`, `docs/photos/` | public build guide of the TMC2209 board (parts, wiring, checks, microsteps); the diagram is a copy of the governing article's `plots/wiring-diagram.png` (re-copy when it changes); photos EXIF-stripped |
 | `reference/hardware/README.md` | fastener kits on hand (M2 brass, M3 nylon) with label photos |
 | `reference/parts/tact_6x6x9.5_smt_olimex_T1102D.step` | tactile switch, OLIMEX KiCAD 3D models, Apache-2.0 |
@@ -77,6 +78,8 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
   ramps or stops. Wall holes 2.4 for the four frame screws (`Encl_Frame_Screw_*`
   Holes through wall + boss, sketch 1 mm outside, ffDesign teardrops tip -Z, counterbore U-slots `Encl_Counterbore_*`). Bottom wall open over the plugs. Side walls: M2 hole 2.4 at (y 0, Z -`st_z`) through a
   1 mm pad (ramp `ovh_ang` 40 deg from vertical), teardrop hole tip -Z, with an M2 nut pocket 4.2 x 1.7 from inside (1.1 wall left). Bed chamfer 0.4.
+- `PanelCutout` (root sketch, hidden, Placement at `ov_back` = panel front): cut-out `pn_cut_w`/`pn_cut_h` = body + 2 `pn_clr`
+  0.5 (80 x 50), corners R4 = drill holes `pn_hole_d` 8 tangent to the edges (body corners R3.3 fit up to D10).
 - `Knob` (stock part, fit copy): stock exterior (D13.894, 15 ribs to D14.606, top chamfer 0.38), bottom `knob_gap`
   0.17 over `cs_front`; recess D7.6 over the EC11 bushing (+0.5), bore D6.1 to 0.3 over the shaft top, D-flat
   fill (one XZ profile `Knob_Flat_Profile`, 45 deg underside, gap = bore clearance; `knob_flat` derived) on the `Encoder` shaft flat (`enc_flat` 4.5 x `enc_flat_l` 7, assumed).
@@ -105,7 +108,8 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
 - 2026-11-28: owner: no standard bezel for now. Nearest IEC 61554 size that fits the board: 1/8 DIN 96 x 48 (cut-out 92 x 45), a possible later adapter.
 - 2026-11-28: owner: frame screws ISO 4762 M2 x 5 with hidden heads; walls stay 1.8, thick only at the screws (local
   bosses), the frame is enlarged to fill the cavity; body 79 x 49.
-- 2026-11-29: owner: panel cut-out 80 x 50 (0.5 around the body), flange 90 x 60 (5 over the cut-out edge).
+- 2026-11-29: owner: panel cut-out 80 x 50 (0.5 around the body), flange 90 x 60 (5 over the cut-out edge); a
+  printable 1:1 template for hand cutting (`docs/panel-cutout-template.pdf`).
 
 ## Open questions
 
