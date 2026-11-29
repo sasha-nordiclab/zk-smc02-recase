@@ -129,7 +129,8 @@ def ease(t, ol, stagger=0.35):
     return smooth((t - dly) / (1 - stagger))
 gd = Gui.getDocument('Render'); v = gd.ActiveView
 PV = App.ParamGet('User parameter:BaseApp/Preferences/View')
-App._story_prefs = (PV.GetBool('EnablePreselection', True), PV.GetBool('EnableSelection', True), PV.GetBool('ShowNaviCube', True))
+if not hasattr(App, '_story_prefs'):  # keep the user's values if an earlier run was not cleaned up
+    App._story_prefs = (PV.GetBool('EnablePreselection', True), PV.GetBool('EnableSelection', True), PV.GetBool('ShowNaviCube', True))
 PV.SetBool('ShowNaviCube', False)
 PV.SetBool('EnablePreselection', False); PV.SetBool('EnableSelection', False)
 Gui.Selection.clearSelection()
@@ -183,6 +184,7 @@ PV = App.ParamGet('User parameter:BaseApp/Preferences/View')
 if hasattr(App, '_story_prefs'):
     PV.SetBool('EnablePreselection', App._story_prefs[0]); PV.SetBool('EnableSelection', App._story_prefs[1])
     PV.SetBool('ShowNaviCube', App._story_prefs[2])
+    del App._story_prefs
 if 'Render' in App.listDocuments(): App.closeDocument('Render')
 if %(doc)r in App.listDocuments(): App.setActiveDocument(%(doc)r)
 print('closed')
@@ -249,11 +251,11 @@ def main():
     for d in (RAW, COMP, TEST):
         os.makedirs(d, exist_ok=True)
         for f in glob.glob(os.path.join(d, '*.png')): os.remove(f)
-    msg = run(SETUP % dict(doc=DOC))
-    js = json.loads(msg[msg.index('JSON') + 4:].strip().splitlines()[0]); info = js['info']
-    print('parts', js['n'], flush=True)
-    Ca = info['0'][:3]
-    try:
+    try:  # SETUP turns the selection highlight off; the finally below always restores it
+        msg = run(SETUP % dict(doc=DOC))
+        js = json.loads(msg[msg.index('JSON') + 4:].strip().splitlines()[0]); info = js['info']
+        print('parts', js['n'], flush=True)
+        Ca = info['0'][:3]
         if MODE == 'reel':
             W, H = 1080, 1920; EL = 24
             CA, DA = calibrate(info, 0.0, (0, 45, 90, 135), EL, W, H, 0.80, 0.55, 'asm')

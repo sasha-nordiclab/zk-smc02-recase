@@ -66,7 +66,7 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
   1.7 from the notch floor, 1 mm + `fs_boss_t` + `fs_pilot_l` 4 (`td_angle` 80, tip +Z): top at TR, left at TL, bottom at BL,
   right at BR (y +-14.58, clear of the clamp strips). Bed chamfer `cs_bed_ch`; no overhangs above it.
 - `Enclosure` (print front face down, flat bed face): body `body_w` x `body_h` 79 x 49 outside
-  (`JST_Ctrl_6P` front y -21.83 is 0.87 inside the cavity face y -22.7), flange 87 x 57 (`fl_m` 4), walls `cs_wall`
+  (`JST_Ctrl_6P` front y -21.83 is 0.87 inside the cavity face y -22.7), flange 90 x 60 (`fl_m` 5.5), walls `cs_wall`
   1.8 to the frame rear (`cs_clr` 0.3 to the frame, cavity corners `cs_r_in` 1.5); local inner bosses `fs_boss_t` 1.8 (wall 3.6)
   at the four frame screws, from the rear edge to the adjacent corner, 40 deg ramp forward (`fs_boss_rim` 3). Front plate
   `cs_plate_t` 1.806 from `ov_back`; window = overlay minus `ov_ledge` 3.0 (62.7 x 29.8; hides the overlay edge
@@ -104,12 +104,13 @@ STEP/DIR board instead of its own output stage. The ZK keeps its display, knob, 
   four radial M2 screws, one per side, hold the frame in the walls. Licence CC BY-NC-SA 4.0 (non-commercial); exports STEP + STL of the printed parts only.
 - 2026-11-28: owner: no standard bezel for now. Nearest IEC 61554 size that fits the board: 1/8 DIN 96 x 48 (cut-out 92 x 45), a possible later adapter.
 - 2026-11-28: owner: frame screws ISO 4762 M2 x 5 with hidden heads; walls stay 1.8, thick only at the screws (local
-  bosses), the frame is enlarged to fill the cavity; body 79 x 49, flange 87 x 57.
+  bosses), the frame is enlarged to fill the cavity; body 79 x 49.
+- 2026-11-29: owner: panel cut-out 80 x 50 (0.5 around the body), flange 90 x 60 (5 over the cut-out edge).
 
 ## Open questions
 
 0. Overlay hole offsets from its edges (photo: ~1.7 right, ~0.9 up vs centred): caps locate it, 1.3/1.5 free in the cavity.
-0. Panel thickness (`pn_t`) and cut-out (body 79 x 49, suggest 79.6 x 49.6); LED height.
+0. Panel thickness (`pn_t`); LED height.
 1. Caliper: tact switch height (`tact_h`), encoder shaft type and bushing height, P1/P2 height and X/Y, capacitor height, JST height, front component heights, board thickness, heatsink.
 2. Coupons: M2 pilot 1.7 (also radial), M2 nut pocket 4.2, M3 pilot 2.5.
 

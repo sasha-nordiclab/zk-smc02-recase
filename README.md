@@ -192,8 +192,8 @@ Print settings:
 - The frame counterbores open on the bed. A 0.2 mm sacrificial layer closes each 3.4 mm screw hole at the
   counterbore ceiling, so the ceiling prints as one plain bridge. Push the screw or a 3.4 mm drill through it.
 
-The housing is 79 x 49 mm outside, with an 87 x 57 mm flange. It goes 15.86 mm deep behind the panel,
-plus the heatsink.
+The housing is 79 x 49 mm outside, with a 90 x 60 mm flange, for an 80 x 50 mm panel cut-out. It reaches
+23.4 mm behind the panel front face, 33.6 mm with the heatsink.
 
 ## Hardware
 
